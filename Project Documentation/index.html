@@ -1,0 +1,1929 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huis van Cijfers — Official Project Documentation</title>
+  <meta name="description" content="Complete standalone developer documentation and visual handover handbook for the Huis van Cijfers bilingual React, TypeScript, Vite, Tailwind CSS v4, and Express web application." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles/docs.css" />
+</head>
+<body>
+  <div class="doc-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Fixed Sidebar Navigation -->
+    <aside id="doc-sidebar" class="doc-sidebar" aria-label="Documentation Navigation">
+      <div class="sidebar-brand">
+        <a href="#overview" class="brand-lockup">
+          <svg viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5 24.5L32 4.5L59 24.5" stroke="#253B32" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path d="M11 21V46M53 21V46M5 46H59" stroke="#253B32" stroke-width="2.8" stroke-linecap="square"/>
+            <rect x="18" y="34" width="6.5" height="12" fill="#91A58E"/>
+            <rect x="28.75" y="27" width="6.5" height="19" fill="#253B32"/>
+            <rect x="39.5" y="19.5" width="6.5" height="26.5" fill="#253B32"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Huis van Cijfers</span>
+            <span class="brand-sub">Developer Handbook</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="sidebar-search-wrap">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="doc-search" type="search" placeholder="Search docs… (press /)" aria-label="Search documentation" autocomplete="off" />
+          <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+        </div>
+        <div id="search-meta" class="search-meta" aria-live="polite"></div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Sections">
+        <div class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="true">
+            <span>1. Overview</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="nav-group-list">
+            <li><a class="nav-link active" href="#overview">Project Overview</a></li>
+            <li><a class="nav-link" href="#architecture">System Architecture</a></li>
+            <li><a class="nav-link" href="#directory">Source-Code Directory</a></li>
+            <li><a class="nav-link" href="#dependencies">File Relationships</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="true">
+            <span>2. Website Sections</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="nav-group-list">
+            <li><a class="nav-link" href="#sec-header">Header &amp; Navigation</a></li>
+            <li><a class="nav-link" href="#sec-hero">Home Hero &amp; Fade</a></li>
+            <li><a class="nav-link" href="#sec-page-header">Inner Page Heroes</a></li>
+            <li><a class="nav-link" href="#sec-intro">Intro Section</a></li>
+            <li><a class="nav-link" href="#sec-services">Services Sections</a></li>
+            <li><a class="nav-link" href="#sec-about">About Founder Section</a></li>
+            <li><a class="nav-link" href="#sec-packages">Packages &amp; Compare Table</a></li>
+            <li><a class="nav-link" href="#sec-promise">Promise &amp; CTA Band</a></li>
+            <li><a class="nav-link" href="#sec-contact">Contact &amp; Anti-Bot Form</a></li>
+            <li><a class="nav-link" href="#sec-footer">Footer &amp; Extras</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="true">
+            <span>3. Design &amp; Assets</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="nav-group-list">
+            <li><a class="nav-link" href="#design-system">Design System &amp; CSS</a></li>
+            <li><a class="nav-link" href="#gradients-glass">Gradients &amp; Glassmorphism</a></li>
+            <li><a class="nav-link" href="#assets">Images &amp; Assets</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="true">
+            <span>4. Logic &amp; Backend</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="nav-group-list">
+            <li><a class="nav-link" href="#functionality">JavaScript &amp; Logic</a></li>
+            <li><a class="nav-link" href="#api-backend">API &amp; Email Backend</a></li>
+            <li><a class="nav-link" href="#motion-system">Motion Primitives</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="true">
+            <span>5. Guides &amp; Handover</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="nav-group-list">
+            <li><a class="nav-link" href="#tutorials">How to Edit the Website</a></li>
+            <li><a class="nav-link" href="#responsive">Responsive Behavior</a></li>
+            <li><a class="nav-link" href="#maintenance">Maintenance &amp; Handover</a></li>
+            <li><a class="nav-link" href="#audit-notes">Codebase Audit Notes</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Standalone Offline Docs</strong><br />
+        Verified directly against source code · Dec 2026
+      </div>
+    </aside>
+
+    <!-- Fixed Topbar -->
+    <header class="doc-topbar">
+      <div class="topbar-left">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+        <div class="breadcrumbs" aria-label="Breadcrumb">
+          <span>Huis van Cijfers</span>
+          <span class="sep">/</span>
+          <span>Documentation</span>
+          <span class="sep">/</span>
+          <strong id="breadcrumb-section">Project Overview</strong>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="doc-badge"><span class="dot"></span>React 19 · Vite 8 · Tailwind v4</span>
+        <button id="print-docs" class="print-btn" type="button" title="Print or save as PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Print / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Documentation Canvas -->
+    <main class="doc-main">
+      <div class="doc-content">
+        <!-- Cover Hero -->
+        <div class="doc-hero">
+          <p class="doc-hero-eyebrow">Official Technical Handover Handbook</p>
+          <h1>Huis van Cijfers<br />Project Documentation</h1>
+          <p>
+            A complete, code-verified engineering reference for the bilingual (<strong>Dutch / English</strong>)
+            corporate website of <strong>Huis van Cijfers</strong> — an accounting and financial administration
+            office founded by Shaghayegh Safari in Tilburg, The Netherlands. Every file path, component,
+            color token, screenshot, and code snippet in this handbook reflects the actual repository.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="val">5</span>
+              <span class="lbl">Clean SPA Routes (NL/EN)</span>
+            </div>
+            <div class="stat-card">
+              <span class="val">45+</span>
+              <span class="lbl">Documented Source Files</span>
+            </div>
+            <div class="stat-card">
+              <span class="val">28</span>
+              <span class="lbl">Live Browser Screenshots</span>
+            </div>
+            <div class="stat-card">
+              <span class="val">16</span>
+              <span class="lbl">Step-by-Step Edit Tutorials</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 1: PROJECT OVERVIEW                                      -->
+        <!-- ================================================================ -->
+        <section id="overview" class="doc-section">
+          <p class="section-eyebrow">Section 01</p>
+          <h2>Project Overview</h2>
+          <p class="section-lead">
+            <strong>Huis van Cijfers</strong> (<code>https://huisvancijfers.nl</code>, descriptor:
+            <em>Administratie kantoor</em>) is a calm, editorial, bilingual single-page application (SPA)
+            with a lightweight Node.js/Express backend for contact inquiries and anti-bot challenge signing.
+          </p>
+
+          <h3>What the Website Does &amp; Business Goals</h3>
+          <ul>
+            <li><strong>Primary audience:</strong> ZZP’ers (self-employed professionals), freelancers, entrepreneurs, and startups in the Netherlands.</li>
+            <li><strong>Brand promise:</strong> <em>“Your Numbers. Our Care.”</em> — positioning the firm as calm, trustworthy, personal financial care rather than a cold corporate portal.</li>
+            <li><strong>Core conversion path:</strong> Visitors land on <code>/</code>, explore core and advisory services (<code>/services</code>), compare the three transparent packages without invented prices (<code>/packages</code>), read founder Shaghayegh Safari’s story (<code>/about</code>), and submit an inquiry with a preselected subject/package on <code>/contact</code>.</li>
+            <li><strong>Bilingual by design:</strong> Defaults to Dutch (<code>nl</code>) and switches instantly to English (<code>en</code>) via Header or Footer toggles, persisting the selection in <code>localStorage</code> under key <code>huis_van_cijfers_lang</code>.</li>
+            <li><strong>Integrity rules embedded in code:</strong> No invented prices, no fabricated testimonials (<code>src/config/reviews.ts</code> is intentionally empty), no fake partner logos (<code>SHOW_PARTNERS_SECTION = false</code> in <code>src/config/partners.ts</code>), and no fake form success when Resend credentials are missing (returns HTTP <code>503 EMAIL_NOT_CONFIGURED</code>).</li>
+          </ul>
+
+          <h3>Verified Technology Stack (from <code>package.json</code>)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Technology</th>
+                  <th>Version</th>
+                  <th>Role in This Project</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>React / React DOM</strong></td>
+                  <td><code>^19.0.1</code></td>
+                  <td>UI rendering, hooks, <code>lazy()</code> / <code>Suspense</code> route splitting, and <code>startTransition</code> navigation updates.</td>
+                </tr>
+                <tr>
+                  <td><strong>TypeScript</strong></td>
+                  <td><code>^7.0.2</code></td>
+                  <td>Static type checking across frontend and backend (<code>npm run lint</code> runs <code>tsc --noEmit</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Vite</strong></td>
+                  <td><code>^8.3.0</code></td>
+                  <td>Development middleware, ES module bundling, asset hashing, and chunk splitting (<code>motion</code> and <code>icons</code> manual chunks).</td>
+                </tr>
+                <tr>
+                  <td><strong>Tailwind CSS</strong></td>
+                  <td><code>^4.3.3</code></td>
+                  <td>Utility-first styling via <code>@tailwindcss/vite</code> plugin and <code>@import "tailwindcss";</code> in <code>src/index.css</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Motion</strong></td>
+                  <td><code>^15.0.3</code></td>
+                  <td>Editorial animations imported from <code>motion/react</code> (scroll parallax, clip-path reveals, layout indicators, accordions, modals).</td>
+                </tr>
+                <tr>
+                  <td><strong>Lucide React</strong></td>
+                  <td><code>^0.546.0</code></td>
+                  <td>Consistent outline UI icon family across navigation, service cards, package checklists, and contact details.</td>
+                </tr>
+                <tr>
+                  <td><strong>Express</strong></td>
+                  <td><code>^4.21.2</code></td>
+                  <td>HTTP server serving <code>GET /api/contact/challenge</code>, <code>POST /api/contact</code>, and Vite middleware (dev) or <code>dist/</code> (production).</td>
+                </tr>
+                <tr>
+                  <td><strong>dotenv &amp; tsx</strong></td>
+                  <td><code>^17.2.3</code> / <code>^4.21.0</code></td>
+                  <td>Loads server-side environment variables and runs TypeScript directly in development (<code>"dev": "tsx server.ts"</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Resend REST API</strong></td>
+                  <td>External HTTPS</td>
+                  <td>Transactional email delivery called with <code>fetch('https://api.resend.com/emails')</code> inside <code>server/contactService.ts</code> (zero extra SDK).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout info">
+            <strong>Unused / Platform-Only Dependency Note:</strong> <code>@google/genai</code> (<code>^2.4.0</code>) is listed in <code>package.json</code> and <code>GEMINI_API_KEY</code> appears in <code>.env.example</code> and <code>metadata.json</code> due to the hosting template, but <strong>no AI/Gemini calls exist anywhere in the website’s frontend or backend source code</strong>.
+          </div>
+
+          <h3 id="architecture">System Architecture &amp; Data Flow</h3>
+          <p>
+            The app separates <strong>static configuration &amp; bilingual copy</strong> from <strong>presentation components</strong>
+            and keeps <strong>all email credentials strictly server-side</strong>. Routing uses a custom lightweight History API
+            router (no <code>react-router-dom</code> dependency).
+          </p>
+
+          <div class="diagram-box" role="img" aria-label="Architecture diagram showing browser client, React RouterProvider, AppShell, data configs, Express API server, and Resend email delivery">
+            <svg viewBox="0 0 920 310" width="920" height="310" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#526B57"/>
+                </marker>
+              </defs>
+              <!-- Layer Labels -->
+              <rect x="12" y="14" width="585" height="282" rx="10" fill="#ffffff" stroke="#c5d0c0" stroke-width="1.5"/>
+              <text x="28" y="38" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#526B57" letter-spacing="1.2">BROWSER CLIENT (REACT 19 + VITE 8 + TAILWIND V4)</text>
+
+              <rect x="625" y="14" width="283" height="282" rx="10" fill="#eef1eb" stroke="#91a58e" stroke-width="1.5"/>
+              <text x="641" y="38" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#253B32" letter-spacing="1.2">SERVER / SERVERLESS BACKEND</text>
+
+              <!-- Client Nodes -->
+              <rect x="30" y="58" width="150" height="58" rx="6" fill="#253B32"/>
+              <text x="105" y="83" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">index.html + main.tsx</text>
+              <text x="105" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#c5d0c0">Fonts, LCP preload, SEO</text>
+
+              <rect x="218" y="58" width="170" height="58" rx="6" fill="#eaede5" stroke="#526B57"/>
+              <text x="303" y="83" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12.5" font-weight="700" fill="#253B32">App.tsx (AppShell)</text>
+              <text x="303" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#4f5954">NL/EN state, SEO, Modal</text>
+
+              <rect x="424" y="58" width="154" height="58" rx="6" fill="#eaede5" stroke="#526B57"/>
+              <text x="501" y="83" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12.5" font-weight="700" fill="#253B32">lib/router.tsx</text>
+              <text x="501" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#4f5954">History API + Prefetch</text>
+
+              <rect x="30" y="148" width="176" height="58" rx="6" fill="#ffffff" stroke="#91a58e"/>
+              <text x="118" y="172" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#253B32">src/config/* &amp; assets</text>
+              <text x="118" y="190" text-anchor="middle" font-family="monospace" font-size="10" fill="#4f5954">site, services, WebP</text>
+
+              <rect x="228" y="148" width="160" height="58" rx="6" fill="#ffffff" stroke="#91a58e"/>
+              <text x="308" y="172" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#253B32">src/translations/*</text>
+              <text x="308" y="190" text-anchor="middle" font-family="monospace" font-size="10" fill="#4f5954">nl.ts (default), en.ts</text>
+
+              <rect x="410" y="148" width="168" height="58" rx="6" fill="#ffffff" stroke="#91a58e"/>
+              <text x="494" y="172" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#253B32">Pages &amp; Sections</text>
+              <text x="494" y="190" text-anchor="middle" font-family="monospace" font-size="10" fill="#4f5954">Home, About, Svcs, Pkg</text>
+
+              <rect x="30" y="228" width="275" height="50" rx="6" fill="#f4f5f0" stroke="#c5d0c0"/>
+              <text x="167" y="250" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#253B32">Layouts &amp; Motion Primitives</text>
+              <text x="167" y="266" text-anchor="middle" font-family="monospace" font-size="10" fill="#4f5954">Header, Footer, PageHeader, CurtainImage…</text>
+
+              <rect x="328" y="228" width="250" height="50" rx="6" fill="#253B32"/>
+              <text x="453" y="250" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#ffffff">services/contactApi.ts</text>
+              <text x="453" y="266" text-anchor="middle" font-family="monospace" font-size="10" fill="#c5d0c0">GET /challenge &amp; POST /contact</text>
+
+              <!-- Server Nodes -->
+              <rect x="645" y="58" width="243" height="56" rx="6" fill="#253B32"/>
+              <text x="766" y="82" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">server.ts / api/contact.ts</text>
+              <text x="766" y="99" text-anchor="middle" font-family="monospace" font-size="10" fill="#c5d0c0">Express dev+prod / Vercel fn</text>
+
+              <rect x="645" y="138" width="243" height="66" rx="6" fill="#ffffff" stroke="#526B57"/>
+              <text x="766" y="162" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#253B32">server/contactService.ts</text>
+              <text x="766" y="179" text-anchor="middle" font-family="monospace" font-size="10" fill="#4f5954">HMAC captcha, honeypot, rate-limit</text>
+              <text x="766" y="193" text-anchor="middle" font-family="monospace" font-size="10" fill="#4f5954">validation, HTML email builder</text>
+
+              <rect x="645" y="226" width="243" height="52" rx="6" fill="#526B57"/>
+              <text x="766" y="249" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Resend HTTPS Email API</text>
+              <text x="766" y="265" text-anchor="middle" font-family="monospace" font-size="10" fill="#eaede5">api.resend.com/emails</text>
+
+              <!-- Arrows -->
+              <line x1="180" y1="87" x2="215" y2="87" stroke="#526B57" stroke-width="1.6" marker-end="url(#arr)"/>
+              <line x1="388" y1="87" x2="421" y2="87" stroke="#526B57" stroke-width="1.6" marker-end="url(#arr)"/>
+              <line x1="303" y1="116" x2="303" y2="145" stroke="#526B57" stroke-width="1.6" marker-end="url(#arr)"/>
+              <line x1="494" y1="116" x2="494" y2="145" stroke="#526B57" stroke-width="1.6" marker-end="url(#arr)"/>
+              <line x1="206" y1="177" x2="225" y2="177" stroke="#526B57" stroke-width="1.4" marker-end="url(#arr)"/>
+              <line x1="388" y1="177" x2="407" y2="177" stroke="#526B57" stroke-width="1.4" marker-end="url(#arr)"/>
+              <line x1="494" y1="206" x2="494" y2="225" stroke="#526B57" stroke-width="1.6" marker-end="url(#arr)"/>
+              <line x1="578" y1="253" x2="642" y2="171" stroke="#526B57" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+              <line x1="766" y1="114" x2="766" y2="135" stroke="#526B57" stroke-width="1.6" marker-end="url(#arr)"/>
+              <line x1="766" y1="204" x2="766" y2="223" stroke="#526B57" stroke-width="1.6" marker-end="url(#arr)"/>
+            </svg>
+          </div>
+
+          <div class="card-grid three">
+            <div class="info-card">
+              <h4>How Styling Is Managed</h4>
+              <p>Tailwind CSS v4 utilities directly inside JSX paired with brand tokens, editorial button classes, hero fade gradients, and the mobile SVG wave in <code>src/index.css</code>.</p>
+            </div>
+            <div class="info-card">
+              <h4>How Assets Are Organized</h4>
+              <p>Modern optimized WebP photography sits under <code>src/assets/images/{heroes,sections}/</code> and is ES-imported in <code>src/config/site.ts</code>. Founder portrait lives in <code>public/assets/founder-portrait.png</code>; the vector brand mark is rendered by <code>BrandMark.tsx</code>.</p>
+            </div>
+            <div class="info-card">
+              <h4>How Build &amp; Run Work</h4>
+              <p><code>npm run dev</code> launches Express + Vite middleware on port <code>3000</code>. <code>npm run build</code> compiles the static bundle into <code>dist/</code> and copies <code>src/assets/</code> into <code>dist/src/assets/</code>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 2: COMPLETE SOURCE-CODE DIRECTORY GUIDE                  -->
+        <!-- ================================================================ -->
+        <section id="directory" class="doc-section">
+          <p class="section-eyebrow">Section 02</p>
+          <h2>Complete Source-Code Directory Guide</h2>
+          <p class="section-lead">
+            Every relevant source file, config file, server module, and public file actually present in the repository is mapped below.
+            (<code>node_modules/</code>, <code>dist/</code>, and the founder portrait at <code>public/assets/founder-portrait.png</code> are noted separately.)
+          </p>
+
+          <h3>Repository Tree</h3>
+          <div class="tree-box" aria-label="Project directory structure"><span class="dir">huis-van-cijfers/</span>
+├── .env.example                 <span class="note"># Server-side env template (Resend email &amp; CORS)</span>
+├── index.html                   <span class="note"># HTML shell, SEO tags, JSON-LD, fonts, LCP preloads</span>
+├── metadata.json                <span class="note"># Workspace app name &amp; description metadata</span>
+├── package.json                 <span class="note"># Scripts (dev/build/lint/start) &amp; dependencies</span>
+├── server.ts                    <span class="note"># Express entrypoint (API + Vite dev / dist prod)</span>
+├── tsconfig.json                <span class="note"># TypeScript compiler config (ES2022, bundler mode)</span>
+├── vercel.json                  <span class="note"># SPA + /api rewrite rules for Vercel hosting</span>
+├── vite.config.ts               <span class="note"># Vite plugins, manualChunks, asset copy hook</span>
+├── <span class="dir">api/</span>
+│   └── contact.ts               <span class="note"># Serverless POST /api/contact adapter</span>
+├── <span class="dir">server/</span>
+│   └── contactService.ts        <span class="note"># Shared validation, HMAC captcha, rate limit, Resend</span>
+├── <span class="dir">public/</span>
+│   ├── _redirects               <span class="note"># Netlify/Cloudflare Pages SPA fallback</span>
+│   ├── favicon.svg              <span class="note"># Geometric house-and-bars vector favicon</span>
+│   ├── robots.txt               <span class="note"># Search crawler allow-all + sitemap URL</span>
+│   ├── sitemap.xml              <span class="note"># Canonical XML sitemap for all 5 routes</span>
+│   └── <span class="dir">assets/aistudio/</span>         <span class="note"># 3 active PNGs + unreferenced prior uploads</span>
+└── <span class="dir">src/</span>
+    ├── main.tsx                 <span class="note"># React root mount + global CSS import</span>
+    ├── App.tsx                  <span class="note"># Shell: routing, lazy pages, NL/EN, SEO, modal</span>
+    ├── index.css                <span class="note"># Tailwind v4, palette vars, buttons, hero fades</span>
+    ├── <span class="dir">assets/images/</span>
+    │   ├── <span class="dir">heroes/</span>              <span class="note"># 10 WebP hero images (desktop + mobile × 5 pages)</span>
+    │   └── <span class="dir">sections/</span>            <span class="note"># 2 WebP section images (studio desk, ledger)</span>
+    ├── <span class="dir">components/</span>
+    │   ├── BrandMark.tsx        <span class="note"># Vector logo mark with optional bar wave</span>
+    │   ├── LinkedInIcon.tsx     <span class="note"># Monochrome LinkedIn monogram SVG</span>
+    │   ├── PageHeader.tsx       <span class="note"># Shared full-viewport Hero for inner routes</span>
+    │   ├── PrivacyModal.tsx     <span class="note"># Accessible GDPR/privacy notice dialog</span>
+    │   └── <span class="dir">motion/</span>              <span class="note"># 8 reusable Motion primitives &amp; easing tokens</span>
+    ├── <span class="dir">config/</span>
+    │   ├── site.ts              <span class="note"># Central brand info, contact data, asset map</span>
+    │   ├── services.ts          <span class="note"># 4 core categories, 6 extra services, 3 packages</span>
+    │   ├── reviews.ts           <span class="note"># Empty placeholder (no fake testimonials)</span>
+    │   └── partners.ts          <span class="note"># Disabled flag + empty array (no fake logos)</span>
+    ├── <span class="dir">layouts/</span>
+    │   ├── Header.tsx           <span class="note"># Floating frosted bar, nav, NL/EN, mobile drawer</span>
+    │   └── Footer.tsx           <span class="note"># Global deep-forest footer + links + lang toggle</span>
+    ├── <span class="dir">lib/</span>
+    │   ├── router.tsx           <span class="note"># Custom History API router + AppLink</span>
+    │   └── prefetch.ts          <span class="note"># Route chunk + WebP image prefetcher</span>
+    ├── <span class="dir">pages/</span>
+    │   ├── HomePage.tsx         <span class="note"># Route: /</span>
+    │   ├── AboutPage.tsx        <span class="note"># Route: /about</span>
+    │   ├── ServicesPage.tsx     <span class="note"># Route: /services</span>
+    │   ├── PackagesPage.tsx     <span class="note"># Route: /packages</span>
+    │   └── ContactPage.tsx      <span class="note"># Route: /contact</span>
+    ├── <span class="dir">sections/</span>
+    │   ├── HeroSection.tsx      <span class="note"># Home 100svh editorial Hero</span>
+    │   ├── IntroSection.tsx     <span class="note"># 3-pillar intro band</span>
+    │   ├── AboutSection.tsx     <span class="note"># Founder story, portrait &amp; timeline</span>
+    │   ├── ServicesSection.tsx  <span class="note"># 6 additional advisory service cards</span>
+    │   ├── PackagesSection.tsx  <span class="note"># Basis/Compleet/Premium (mobile tab switcher + 3-col)</span>
+    │   ├── PromiseSection.tsx   <span class="note"># Forest-green promise + soft-sage CTA band</span>
+    │   └── ContactSection.tsx   <span class="note"># Contact details + form + math captcha</span>
+    ├── <span class="dir">services/</span>
+    │   └── contactApi.ts        <span class="note"># Fetch wrappers for /challenge &amp; /api/contact</span>
+    ├── <span class="dir">translations/</span>
+    │   ├── index.ts             <span class="note"># Language map, default ('nl'), storage key</span>
+    │   ├── nl.ts                <span class="note"># Dutch (NL) UI copy &amp; SEO metadata</span>
+    │   └── en.ts                <span class="note"># English (EN) UI copy &amp; SEO metadata</span>
+    └── <span class="dir">types/</span>
+        └── index.ts             <span class="note"># Shared TypeScript interfaces</span></div>
+
+          <h3>Quick-Scan File Reference Table</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Website Section / Area</th>
+                  <th>Primary Responsibility</th>
+                  <th>Safe to Edit?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>index.html</code></td><td>Global HTML Shell</td><td>Default SEO, Open Graph, JSON-LD schema, <code>viewport-fit=cover</code>, Google Fonts, Hero LCP preloads.</td><td>Text/meta &amp; fonts safely; keep preload paths synced.</td></tr>
+                <tr><td><code>src/index.css</code></td><td>Global Styles</td><td>Tailwind v4 import, brand palette vars, mobile overflow lock (<code>overflow-x: hidden</code>/<code>clip</code>), 6 <code>.btn-*</code> styles, hero fades, mobile SVG wave.</td><td>Colors, fades &amp; timings; keep mobile overflow lock &amp; breakpoints aligned.</td></tr>
+                <tr><td><code>src/config/site.ts</code></td><td>Global Brand &amp; Contact</td><td>Brand name, owner, email, <code>+31</code> phone, LinkedIn, static image imports.</td><td>Yes — primary single source of truth.</td></tr>
+                <tr><td><code>src/config/services.ts</code></td><td>Services &amp; Packages</td><td>All 4 core categories, 6 extra services, and 3 packages (NL &amp; EN arrays).</td><td>Yes — drives both Services and Packages UI.</td></tr>
+                <tr><td><code>src/translations/nl.ts</code></td><td>All Dutch Copy</td><td>All NL headings, paragraphs, buttons, form errors, alt text, SEO titles.</td><td>Yes — keep keys identical to <code>en.ts</code>.</td></tr>
+                <tr><td><code>src/translations/en.ts</code></td><td>All English Copy</td><td>All EN headings, paragraphs, buttons, form errors, alt text, SEO titles.</td><td>Yes — keep keys identical to <code>nl.ts</code>.</td></tr>
+                <tr><td><code>src/layouts/Header.tsx</code></td><td>Header &amp; Mobile Drawer</td><td>Fixed floating frosted bar, BrandMark, nav links, NL/EN switch, drawer.</td><td>Colors/links; keep <code>lg</code> breakpoints synced.</td></tr>
+                <tr><td><code>src/layouts/Footer.tsx</code></td><td>Global Footer</td><td>Forest-green footer, brand lockup, nav, email/phone/LinkedIn, privacy trigger.</td><td>Links &amp; layout classes; edit contact info in <code>site.ts</code>.</td></tr>
+                <tr><td><code>src/sections/HeroSection.tsx</code></td><td>Home Hero (<code>/</code>)</td><td>100svh Home hero, dual WebP <code>&lt;picture&gt;</code>, fade overlay, CTAs, slim bottom strip.</td><td>Layout, overlay class, spacing, button style.</td></tr>
+                <tr><td><code>src/components/PageHeader.tsx</code></td><td>Inner Heroes</td><td>Shared 100svh hero for About, Services, Packages, Contact &amp; 404 fallback.</td><td>Fade tone, accent lines, slim bottom strip.</td></tr>
+                <tr><td><code>src/sections/IntroSection.tsx</code></td><td>Home Intro</td><td>“Everything under one roof” headline + 3 numbered highlight pillars.</td><td>Spacing/layout; copy in translations.</td></tr>
+                <tr><td><code>src/sections/AboutSection.tsx</code></td><td>About Founder</td><td>Portrait (<code>image_1252913f.png</code>), timeline (mobile/desktop), founder biography.</td><td>Portrait path, aspect ratio, paragraph styles.</td></tr>
+                <tr><td><code>src/sections/ServicesSection.tsx</code></td><td>Additional Services</td><td>6 SpotlightCard advisory cards (01–06) with inquiry links into Contact.</td><td>Grid columns, icons, subject-index mapping.</td></tr>
+                <tr><td><code>src/sections/PackagesSection.tsx</code></td><td>Packages</td><td>Mobile/tablet 3-tab switcher (<code>Basis | Compleet | Premium</code>) + desktop 3-column grid.</td><td>Card styling, default active tab; data in <code>services.ts</code>.</td></tr>
+                <tr><td><code>src/sections/PromiseSection.tsx</code></td><td>Promise &amp; CTA Band</td><td>Deep forest promise section + ledger still-life + soft sage CTA band (full-width mobile CTA).</td><td>Image, spacing, CTA destination.</td></tr>
+                <tr><td><code>src/sections/ContactSection.tsx</code></td><td>Contact &amp; Form</td><td>Contact info (<code>min-w-0</code> wrapping + responsive quick actions), copy-email button, validated form, HMAC math captcha.</td><td>Fields/styling; keep captcha &amp; API contract intact.</td></tr>
+                <tr><td><code>src/lib/router.tsx</code></td><td>Client Routing</td><td>History API context, <code>AppLink</code>, <code>startTransition</code>, prefetch hooks.</td><td>Add new routes here &amp; in <code>App.tsx</code>.</td></tr>
+                <tr><td><code>src/lib/prefetch.ts</code></td><td>Performance</td><td>Idle &amp; hover chunk + breakpoint-matched WebP preloading.</td><td>Add new routes/hero assets when extending.</td></tr>
+                <tr><td><code>src/services/contactApi.ts</code></td><td>API Client</td><td><code>fetchCaptchaChallenge()</code> and <code>submitContactForm()</code>.</td><td>Keep JSON response shape synced with server.</td></tr>
+                <tr><td><code>server.ts</code></td><td>Node/Express Server</td><td><code>GET /api/contact/challenge</code>, <code>POST /api/contact</code>, Vite dev / <code>dist/</code> serving.</td><td>Do not expose env secrets or drop security headers.</td></tr>
+                <tr><td><code>server/contactService.ts</code></td><td>Server Email Logic</td><td>HMAC captcha sign/verify, honeypot, IP rate limit, validation, Resend call.</td><td>Validation rules/TTL; never fake email success.</td></tr>
+                <tr><td><code>api/contact.ts</code></td><td>Serverless Adapter</td><td>Vercel-compatible <code>POST /api/contact</code> wrapper with optional CORS allowlist.</td><td>Ensure <code>ALLOWED_ORIGINS</code> is strict.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Detailed Per-File Developer Reference</h3>
+          <p>Filter by subsystem and click any file to inspect its dependencies, dependents, safe edits, cautions, and practical examples.</p>
+          <div class="filter-bar" role="group" aria-label="Filter files by category">
+            <button class="filter-pill active" type="button" data-filter="all">All Files</button>
+            <button class="filter-pill" type="button" data-filter="config">Root &amp; Config</button>
+            <button class="filter-pill" type="button" data-filter="core">Core &amp; Routing</button>
+            <button class="filter-pill" type="button" data-filter="ui">Layouts &amp; Sections</button>
+            <button class="filter-pill" type="button" data-filter="motion">Motion</button>
+            <button class="filter-pill" type="button" data-filter="server">Backend &amp; API</button>
+            <button class="filter-pill" type="button" data-filter="data">Translations &amp; Data</button>
+            <button class="filter-pill" type="button" data-filter="public">Public / SEO</button>
+            <button class="filter-pill" type="button" id="expand-all-files" style="margin-left:auto;">Expand All</button>
+            <button class="filter-pill" type="button" id="collapse-all-files">Collapse All</button>
+          </div>
+
+          <!-- ROOT & CONFIG -->
+          <details class="file-detail-card" data-cat="config">
+            <summary class="file-detail-summary"><span><code>package.json</code> — Project scripts &amp; dependencies</span><span class="tag tag-config">Config</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Declares ES module format (<code>"type": "module"</code>), scripts (<code>dev</code>, <code>start</code>, <code>build</code>, <code>preview</code>, <code>clean</code>, <code>lint</code>), runtime deps, and dev deps.</dd>
+              <dt>Depends on / Used by</dt><dd>Used by npm/bun, Vite, TypeScript, and hosting platforms.</dd>
+              <dt>Safe to Edit</dt><dd>Adding packages or custom scripts carefully.</dd>
+              <dt>Caution</dt><dd>Do not remove <code>@tailwindcss/vite</code> or <code>tsx</code>; <code>dev</code> depends on <code>tsx server.ts</code>. See <a href="#audit-notes">Audit Notes</a> regarding <code>"start": "node server.ts"</code>.</dd>
+              <dt>Common Edit</dt><dd>Update dependencies or add a script like <code>"build:server"</code> if deploying raw Node without <code>tsx</code>.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="config">
+            <summary class="file-detail-summary"><span><code>vite.config.ts</code> — Vite build &amp; asset copy hook</span><span class="tag tag-config">Config</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Configures React + Tailwind v4 plugins, pre-bundles React/Lucide in <code>optimizeDeps</code>, splits <code>motion</code> and <code>icons</code> chunks via <code>manualChunks</code>, defines <code>@</code> alias, and registers custom build plugin <code>copy-unbundled-src-assets</code> copying <code>src/assets/</code> to <code>dist/src/assets/</code>.</dd>
+              <dt>Depends on / Used by</dt><dd>Used by Vite during dev middleware (<code>server.ts</code>) and <code>npm run build</code>.</dd>
+              <dt>Safe to Edit</dt><dd>Adding chunk names or build plugins.</dd>
+              <dt>Caution</dt><dd>Do not remove <code>copy-unbundled-src-assets</code> — root-relative URLs like the preload links in <code>index.html</code> rely on it. Do not alter the <code>DISABLE_HMR</code> check in hosted preview environments.</dd>
+              <dt>Common Edit</dt><dd>Add an API proxy rule under <code>server.proxy</code> if ever decoupling frontend from Express.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="config">
+            <summary class="file-detail-summary"><span><code>tsconfig.json</code> — TypeScript compiler settings</span><span class="tag tag-config">Config</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Sets <code>ES2022</code> target, <code>react-jsx</code>, <code>moduleResolution: "bundler"</code>, <code>noEmit: true</code>, <code>allowImportingTsExtensions</code>, and <code>@/*</code> alias.</dd>
+              <dt>Used by</dt><dd><code>npm run lint</code> (<code>tsc --noEmit</code>) and IDE IntelliSense.</dd>
+              <dt>Caution</dt><dd><code>excludes: ["dist"]</code>. Avoid removing <code>vite/client</code> from <code>types</code> or ES image imports (<code>*.webp</code>) will fail type-checking.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="config">
+            <summary class="file-detail-summary"><span><code>index.html</code> — Document shell, fonts, SEO &amp; LCP preloads</span><span class="tag tag-config">Config</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Loads Google Fonts (<code>Cormorant Garamond</code> + <code>Manrope</code>), preloads breakpoint-matched Home Hero WebP images, sets default Dutch SEO/OG/Twitter tags, embeds Schema.org <code>AccountingService</code> JSON-LD, and mounts <code>/src/main.tsx</code> into <code>#root</code>.</dd>
+              <dt>Safe to Edit</dt><dd>Meta tags, JSON-LD business fields (phone/email/address), font stylesheet URL.</dd>
+              <dt>Caution</dt><dd>Keep the two <code>rel="preload"</code> <code>href</code> paths pointing to valid WebP files and keep <code>media</code> queries aligned with <code>HeroSection.tsx</code> (<code>1023px</code>/<code>1024px</code>).</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="config">
+            <summary class="file-detail-summary"><span><code>.env.example</code>, <code>vercel.json</code>, <code>metadata.json</code></span><span class="tag tag-config">Config</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt><code>.env.example</code></dt><dd>Documents server-only variables: <code>RESEND_API_KEY</code>, <code>CONTACT_TO_EMAIL</code>, <code>CONTACT_FROM_EMAIL</code>, <code>ALLOWED_ORIGINS</code>, <code>APP_URL</code>, and optional template <code>GEMINI_API_KEY</code>. Never commit real secrets or prefix these with <code>VITE_</code>.</dd>
+              <dt><code>vercel.json</code></dt><dd>Rewrites <code>/api/(.*)</code> to serverless functions and all other paths <code>/(.*)</code> to <code>/index.html</code> so clean SPA routes survive hard reloads.</dd>
+              <dt><code>metadata.json</code></dt><dd>Stores workspace app name (<code>Huis van Cijfers</code>) and description.</dd>
+            </dl></div>
+          </details>
+
+          <!-- CORE & ROUTING -->
+          <details class="file-detail-card" data-cat="core">
+            <summary class="file-detail-summary"><span><code>src/main.tsx</code> — React bootstrap entrypoint</span><span class="tag tag-core">Core</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Imports global stylesheet <code>./index.css</code> and mounts <code>&lt;App /&gt;</code> into <code>document.getElementById('root')!</code> using React 19 <code>createRoot</code>.</dd>
+              <dt>Depends on</dt><dd><code>react-dom/client</code>, <code>src/App.tsx</code>, <code>src/index.css</code>.</dd>
+              <dt>Caution</dt><dd>Do not wrap with duplicate routers; <code>App.tsx</code> already renders <code>&lt;RouterProvider&gt;</code>.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="core">
+            <summary class="file-detail-summary"><span><code>src/App.tsx</code> — Application shell, SEO sync &amp; lazy routes</span><span class="tag tag-core">Core</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Wraps the app in <code>&lt;MotionConfig reducedMotion="user"&gt;</code> and <code>&lt;RouterProvider&gt;</code>; manages active <code>language</code> (read/saved in <code>localStorage</code>), <code>privacyOpen</code> modal state, dynamic per-route SEO meta updates (<code>updateDocumentSeo</code>), lazy-loading of <code>AboutPage</code>/<code>ServicesPage</code>/<code>PackagesPage</code>/<code>ContactPage</code>, idle prefetching, 404 fallback, global <code>Header</code>/<code>Footer</code>/<code>ScrollProgressButton</code>, and subtle linen <code>.paper-grain</code> overlay.</dd>
+              <dt>Depends on</dt><dd>All 5 pages, <code>Header</code>, <code>Footer</code>, <code>PrivacyModal</code>, <code>ScrollProgressButton</code>, <code>PageHeader</code>, <code>router.tsx</code>, <code>prefetch.ts</code>, <code>translations</code>, <code>site.ts</code>.</dd>
+              <dt>Common Edit</dt><dd>Register a new route case inside <code>renderPage()</code> and <code>getRouteSeoKey()</code>.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="core">
+            <summary class="file-detail-summary"><span><code>src/lib/router.tsx</code> — Custom History API router &amp; <code>AppLink</code></span><span class="tag tag-core">Core</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Exports <code>AppRoute</code> union, <code>RouteState</code> (for <code>preselectedSubjectIndex</code> and <code>focusForm</code>), <code>RouterProvider</code>, <code>useRouter()</code>, <code>normalizePathname()</code>, and semantic <code>&lt;AppLink&gt;</code> that performs SPA transitions inside React <code>startTransition</code> and triggers <code>prefetchRoute()</code> on hover/focus/touch.</dd>
+              <dt>Used by</dt><dd>Virtually every navigation link, button, page, and layout component.</dd>
+              <dt>Caution</dt><dd>Adding a new URL requires adding it to BOTH the <code>AppRoute</code> union AND <code>VALID_ROUTES</code> set.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="core">
+            <summary class="file-detail-summary"><span><code>src/lib/prefetch.ts</code> — Eager/idle chunk &amp; WebP prefetcher</span><span class="tag tag-core">Core</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Preloads lazy page JS chunks and breakpoint-matched Hero WebP images (<code>matchMedia('(max-width: 1023px)')</code>) using <code>img.decode()</code> and <code>fetchPriority='low'</code>; skips automatically when <code>navigator.connection.saveData</code> is true.</dd>
+              <dt>Depends on</dt><dd><code>src/config/site.ts</code>, dynamic imports to inner pages.</dd>
+              <dt>Common Edit</dt><dd>Add new routes into <code>ROUTE_IMPORTERS</code>, <code>ROUTE_HERO_IMAGES</code>, and <code>targets</code> in <code>scheduleIdlePrefetch</code>.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="core">
+            <summary class="file-detail-summary"><span><code>src/types/index.ts</code> — Shared TypeScript interfaces</span><span class="tag tag-core">Core</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Defines <code>Language</code>, <code>CoreServiceCategory</code>, <code>ExtraServiceItem</code>, <code>PackageItem</code>, <code>ReviewItem</code>, <code>PartnerItem</code>, <code>ContactPayload</code> (including <code>captchaAnswer</code> and <code>captchaToken</code>), and <code>ContactApiResponse</code>.</dd>
+              <dt>Used by</dt><dd>Config files, pages, sections, API client, and translations.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="core">
+            <summary class="file-detail-summary"><span><code>src/services/contactApi.ts</code> — Client API wrapper</span><span class="tag tag-core">Core</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Exposes <code>fetchCaptchaChallenge()</code> (<code>GET /api/contact/challenge</code>) and <code>submitContactForm(payload)</code> (<code>POST /api/contact</code>) with non-JSON fallback handling so static deployments report <code>EMAIL_NOT_CONFIGURED</code> honestly.</dd>
+              <dt>Used by</dt><dd><code>src/sections/ContactSection.tsx</code>.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="core">
+            <summary class="file-detail-summary"><span><code>src/index.css</code> — Tailwind v4, brand tokens &amp; custom visual layers</span><span class="tag tag-core">Core</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Declares <code>@import "tailwindcss";</code>, <code>@theme</code> tokens, <code>:root</code> CSS variables, <code>width: 100%</code> / <code>max-width: 100%</code> + <code>overflow-x: hidden; overflow-x: clip;</code> containment on <code>html</code>, <code>body</code>, and <code>#root</code> (with mobile-only <code>@media (max-width: 1023px)</code> <code>overflow-x: hidden</code> lock so desktop <code>lg:sticky</code> stays intact), base typography, 6 distinct button hover styles (<code>.btn-ink-sweep</code>, <code>.btn-tonal</code>, <code>.btn-sage-slide</code>, <code>.btn-elevate</code>, <code>.btn-sheen</code>, <code>.btn-outline-fill</code>), <code>.paper-grain</code>, <code>.animate-scroll-cue</code>, <code>.brand-bar-pulse-*</code>, <code>.hero-viewport</code> (<code>100svh</code>), <code>.mobile-hero-wave</code> (6-layer inline SVG), and desktop-only <code>.hero-editorial-fade</code> / <code>.hero-editorial-fade-dark</code>.</dd>
+              <dt>Safe to Edit</dt><dd>Color variables, font families, button transitions, gradient stops.</dd>
+              <dt>Caution</dt><dd>Do not remove the mobile <code>overflow-x: hidden</code> viewport lock, <code>@media (prefers-reduced-motion: reduce)</code>, or landscape phone safety fallback <code>@media (max-height: 460px)</code>.</dd>
+            </dl></div>
+          </details>
+
+          <!-- TRANSLATIONS & DATA -->
+          <details class="file-detail-card" data-cat="data">
+            <summary class="file-detail-summary"><span><code>src/config/site.ts</code> — Central brand, contact &amp; asset registry</span><span class="tag tag-data">Data</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Single source of truth for <code>brandName</code>, <code>displayName</code>, <code>category</code> (<code>Administratie kantoor</code>), <code>tagline</code>, <code>ownerName</code>, <code>domain</code>, <code>contact</code> (email, <code>+31 6 45968633</code>, city, LinkedIn, optional empty <code>streetAddress</code>/<code>kvkNumber</code>/<code>btwNumber</code>), ES-imported WebP assets, PNG logo paths, and <code>api.contactEndpoint</code>.</dd>
+              <dt>Used by</dt><dd>Header, Footer, HomePage, About/Services/Packages/Contact pages, HeroSection, ContactSection, PrivacyModal, prefetch.ts, contactApi.ts.</dd>
+              <dt>Common Edit</dt><dd>Update phone, email, LinkedIn, or swap any Hero/section WebP import here to update the whole site at once.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="data">
+            <summary class="file-detail-summary"><span><code>src/config/services.ts</code> — Core services, extra services &amp; packages</span><span class="tag tag-data">Data</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Exports <code>CORE_SERVICE_CATEGORIES</code> (4 items), <code>EXTRA_SERVICES</code> (6 items), and <code>PACKAGES</code> (<code>basis</code>, <code>compleet</code> [featured], <code>premium</code>) with bilingual <code>{nl, en}</code> strings and <code>contactSubjectIndex</code> mapping.</dd>
+              <dt>Used by</dt><dd><code>HomePage.tsx</code>, <code>ServicesPage.tsx</code>, <code>ServicesSection.tsx</code>, <code>PackagesSection.tsx</code>.</dd>
+              <dt>Caution</dt><dd>Keep <code>contactSubjectIndex</code> aligned with array indices in <code>contact.form.subjectOptions</code> inside both <code>nl.ts</code> and <code>en.ts</code>.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="data">
+            <summary class="file-detail-summary"><span><code>src/config/reviews.ts</code> &amp; <code>src/config/partners.ts</code> — Optional empty modules</span><span class="tag tag-data">Data</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Intentionally empty arrays (<code>REVIEWS = []</code>, <code>PARTNERS = []</code>, <code>SHOW_PARTNERS_SECTION = false</code>) preserved so genuine client testimonials or partner logos can be added later without fabricating data.</dd>
+              <dt>Note</dt><dd>Currently not rendered in any page component — UI rendering sections would need to be added when real data arrives.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="data">
+            <summary class="file-detail-summary"><span><code>src/translations/{index,nl,en}.ts</code> — Complete bilingual dictionaries</span><span class="tag tag-data">Data</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd><code>index.ts</code> exports <code>TRANSLATIONS</code>, <code>TranslationDictionary</code>, <code>DEFAULT_LANGUAGE = 'nl'</code>, and <code>LANGUAGE_STORAGE_KEY = 'huis_van_cijfers_lang'</code>. Both <code>nl.ts</code> and <code>en.ts</code> (355 lines each) contain identical nested keys for nav, hero, intro, services, about, packages, promise, ctaBand, contact (including captcha &amp; validation), footer, privacyModal, routeSeo, homePreview, pageHeaders, packageCompare, notFound, and mobileUi.</dd>
+              <dt>Caution</dt><dd>TypeScript enforces structural symmetry — whenever you add or rename a key in <code>nl.ts</code>, make the matching edit in <code>en.ts</code>.</dd>
+            </dl></div>
+          </details>
+
+          <!-- LAYOUTS & SECTIONS -->
+          <details class="file-detail-card" data-cat="ui">
+            <summary class="file-detail-summary"><span><code>src/layouts/Header.tsx</code> — Floating desktop bar &amp; mobile drawer</span><span class="tag tag-ui">UI</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Fixed header adapting at <code>scrollY &gt; 28</code>. Desktop scroll-0 uses a floating frosted bar (<code>lg:rounded-[14px]</code>, <code>backdrop-blur-xl</code>) transitioning to a full-width Warm Cream bar on scroll with a hairline progress line. Mobile scroll-0 floats logo and hamburger buttons separately over the Hero photo; clicking opens an animated right-edge curtain drawer with Escape/resize dismissal and focus return.</dd>
+              <dt>Depends on</dt><dd><code>BrandMark</code>, <code>DraftedRule</code>, <code>tokens.ts</code>, <code>SITE_CONFIG</code>, <code>AppLink</code>, <code>useRouter</code>, <code>motion/react</code>.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="ui">
+            <summary class="file-detail-summary"><span><code>src/layouts/Footer.tsx</code> — Global deep forest-green footer</span><span class="tag tag-ui">UI</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>3-column responsive grid (Brand/Tagline/City, Navigation links, Contact details with email, <code>+31</code> phone icon+link, LinkedIn, optional KvK/BTW) above a bottom bar with dynamic copyright year, Privacy Notice modal trigger, NL/EN switch, and smooth Back-to-top button.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="ui">
+            <summary class="file-detail-summary"><span><code>src/components/PageHeader.tsx</code> — Shared inner-page 100svh Hero</span><span class="tag tag-ui">UI</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Powers Heroes on <code>/about</code>, <code>/services</code>, <code>/packages</code>, <code>/contact</code>, and 404. Uses responsive <code>&lt;picture&gt;</code>, parallax scroll transform, <code>.mobile-hero-wave</code> (&lt; 768px), <code>.hero-editorial-fade</code> / <code>.hero-editorial-fade-dark</code> (&gt;= 1024px), subtle per-page <code>accentTone</code> eyebrow line/dot tint (<code>forest</code>/<code>olive</code>/<code>sage</code>/<code>gold</code>), and slim <code>38px</code> translucent floating bottom bar with scroll-down button.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="ui">
+            <summary class="file-detail-summary"><span><code>src/components/BrandMark.tsx</code>, <code>LinkedInIcon.tsx</code>, <code>PrivacyModal.tsx</code></span><span class="tag tag-ui">UI</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt><code>BrandMark.tsx</code></dt><dd>Geometric house-and-3-ascending-bars SVG mark with <code>variant="dark" | "light"</code> and optional <code>animate</code> prop (path draw + periodic CSS wave).</dd>
+              <dt><code>LinkedInIcon.tsx</code></dt><dd>Monochrome LinkedIn SVG icon reused in Footer, About, and Contact.</dd>
+              <dt><code>PrivacyModal.tsx</code></dt><dd>Accessible modal dialog (<code>role="dialog"</code>, <code>aria-modal="true"</code>) with body scroll lock, Escape dismissal, and previous-focus restoration.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="ui">
+            <summary class="file-detail-summary"><span><code>src/pages/{HomePage,AboutPage,ServicesPage,PackagesPage,ContactPage}.tsx</code></span><span class="tag tag-ui">Pages</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt><code>HomePage.tsx</code></dt><dd>Composes <code>HeroSection</code>, <code>IntroSection</code>, Services preview (mobile index list / desktop 3-col grid), Founder About preview, Packages preview (mobile tab switcher / desktop 3-col cards), and <code>PromiseSection</code>.</dd>
+              <dt><code>AboutPage.tsx</code></dt><dd><code>PageHeader</code> (<code>accentTone="olive"</code>) + <code>AboutSection</code> (<code>hideHeader</code>) + mobile-stacked full-width next-step CTA strip.</dd>
+              <dt><code>ServicesPage.tsx</code></dt><dd><code>PageHeader</code> + 4 core categories (full-width padded mobile accordion / desktop 2-col grid) + <code>ServicesSection</code> + deep-forest Promise CTA band with mobile-stacked buttons.</dd>
+              <dt><code>PackagesPage.tsx</code></dt><dd><code>PageHeader</code> (<code>accentTone="sage"</code>) + <code>PackagesSection</code> (<code>hideHeader</code>) + redesigned grouped editorial comparison ledger: interactive 3-tab tier ledger with synced CTA on mobile (<code>&lt; md</code>, zero horizontal scroll) and framed 3-column grouped matrix with <code>Compleet</code> forest-green highlight, clickable <code>compareNote</code> link, and footer tier CTAs on <code>md+</code>.</dd>
+              <dt><code>ContactPage.tsx</code></dt><dd><code>PageHeader</code> (<code>tone="dark-edge"</code>) + <code>ContactSection</code> (<code>hideHeader</code>) passing router state (<code>preselectedSubjectIndex</code>, <code>focusForm</code>).</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="ui">
+            <summary class="file-detail-summary"><span><code>src/sections/{Hero,Intro,About,Services,Packages,Promise,Contact}Section.tsx</code></span><span class="tag tag-ui">Sections</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Scope</dt><dd>All 7 modular page bands. Each is visually documented with real screenshots and step-by-step edit instructions in <a href="#sec-hero">Section 3 (Website Sections)</a>.</dd>
+              <dt>Data Sources</dt><dd>Text comes from <code>copy</code> props (sourced from <code>src/translations/</code>); structured lists from <code>src/config/services.ts</code>; contact details &amp; imagery from <code>src/config/site.ts</code> (except <code>AboutSection.tsx</code> line 43 which directly uses <code>/assets/aistudio/image_1252913f.png</code>).</dd>
+            </dl></div>
+          </details>
+
+          <!-- MOTION -->
+          <details class="file-detail-card" data-cat="motion">
+            <summary class="file-detail-summary"><span><code>src/components/motion/*</code> — 8 motion primitives &amp; tokens</span><span class="tag tag-motion">Motion</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt><code>tokens.ts</code></dt><dd>Central easing curves (<code>ARCHITECTURAL_EASE</code>, <code>CURTAIN_EASE</code>, <code>INK_EASE</code>), springs (<code>LEDGER_SPRING</code>, <code>MAGNETIC_SPRING</code>), and <code>VIEWPORT_ONCE</code> (<code>once: true, amount: 0.16</code>).</dd>
+              <dt><code>CurtainImage.tsx</code></dt><dd>Clip-path reveal + scale settle + optional scroll parallax + BrandMark error fallback.</dd>
+              <dt><code>DraftedRule.tsx</code></dt><dd>GPU-only horizontal hairline rule scaling from 0 to 1.</dd>
+              <dt><code>KineticLabel.tsx</code></dt><dd>Dual-layer vertical slot-roll hover label used inside Home Hero primary CTA.</dd>
+              <dt><code>MagneticButton.tsx</code></dt><dd>Subtle desktop pointer-pull wrapper (disabled on touch and reduced motion).</dd>
+              <dt><code>MaskedText.tsx</code></dt><dd>Overflow-masked upward line reveal for editorial headings.</dd>
+              <dt><code>ScrollProgressButton.tsx</code></dt><dd>Floating bottom-right mail button with circular SVG scroll-progress ring and zero-overflow vertical/scale entrance animation (<code>y: 18, scale: 0.92</code>); hides at top and when <code>#contact-form</code> is visible via <code>IntersectionObserver</code>.</dd>
+              <dt><code>SpotlightCard.tsx</code></dt><dd>Soft cursor-following radial daylight highlight on Services cards (desktop fine-pointer only).</dd>
+            </dl></div>
+          </details>
+
+          <!-- SERVER -->
+          <details class="file-detail-card" data-cat="server">
+            <summary class="file-detail-summary"><span><code>server.ts</code> — Express server &amp; middleware entrypoint</span><span class="tag tag-server">Server</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Starts Express on <code>PORT</code> (default <code>3000</code>), sets <code>trust proxy</code>, disables <code>x-powered-by</code>, adds <code>X-Content-Type-Options: nosniff</code> and <code>Referrer-Policy</code>, caps JSON bodies at <code>32kb</code>, serves <code>GET /api/contact/challenge</code> and <code>POST /api/contact</code> (405 on other methods), mounts Vite middleware in dev, or serves <code>dist/</code> with immutable 1-year caching for assets and <code>no-cache</code> for HTML in production.</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="server">
+            <summary class="file-detail-summary"><span><code>server/contactService.ts</code> — Validation, captcha, rate limit &amp; Resend</span><span class="tag tag-server">Server</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Shared processor for Express and serverless. Implements stateless HMAC-SHA256 signed math challenge (<code>createCaptchaChallenge</code> / <code>verifyCaptchaChallenge</code> using <code>crypto.timingSafeEqual</code>, 15-min TTL), silent honeypot rejection (<code>website</code> field), per-IP sliding-window rate limit (5 requests / 10 min, max 500 tracked buckets), HTML escaping, CRLF header stripping, bilingual field validation, honest <code>503 EMAIL_NOT_CONFIGURED</code> check, and Resend REST POST.</dd>
+              <dt>Env Vars</dt><dd><code>RESEND_API_KEY</code>, <code>CONTACT_TO_EMAIL</code>, <code>CONTACT_FROM_EMAIL</code>, optional <code>CONTACT_CHALLENGE_SECRET</code> (falls back to ephemeral 32-byte random hex per boot).</dd>
+            </dl></div>
+          </details>
+
+          <details class="file-detail-card" data-cat="server">
+            <summary class="file-detail-summary"><span><code>api/contact.ts</code> — Vercel serverless adapter</span><span class="tag tag-server">Server</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt>Responsibility</dt><dd>Adapts <code>processContactSubmission</code> to Vercel serverless <code>req/res</code> format with optional <code>ALLOWED_ORIGINS</code> CORS allowlisting, OPTIONS preflight, and raw stream JSON parsing fallback.</dd>
+            </dl></div>
+          </details>
+
+          <!-- PUBLIC -->
+          <details class="file-detail-card" data-cat="public">
+            <summary class="file-detail-summary"><span><code>public/{favicon.svg, _redirects, robots.txt, sitemap.xml}</code></span><span class="tag tag-config">Public</span></summary>
+            <div class="file-detail-body"><dl class="file-kv">
+              <dt><code>favicon.svg</code></dt><dd>Crisp vector house-and-bars favicon.</dd>
+              <dt><code>_redirects</code></dt><dd>Single rule <code>/* /index.html 200</code> for Netlify / Cloudflare Pages SPA routing.</dd>
+              <dt><code>robots.txt</code></dt><dd>Allows all crawlers and points to <code>https://huisvancijfers.nl/sitemap.xml</code>.</dd>
+              <dt><code>sitemap.xml</code></dt><dd>Lists all 5 canonical routes with <code>hreflang</code> annotations on <code>/</code>.</dd>
+            </dl></div>
+          </details>
+
+          <h3 id="dependencies">Important File Relationships (Blast-Radius Map)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>If You Change This File…</th>
+                  <th>These Files Are Affected</th>
+                  <th>Action Needed to Stay Consistent</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>src/config/site.ts</code></td>
+                  <td>Header, Footer, HomePage, PageHeaders, ContactSection, PrivacyModal, prefetch.ts</td>
+                  <td>Also update <code>index.html</code> JSON-LD (phone/email) and LCP preloads if replacing Home Hero images.</td>
+                </tr>
+                <tr>
+                  <td><code>src/translations/nl.ts</code></td>
+                  <td>Type signature <code>TranslationDictionary</code> across entire app</td>
+                  <td>Mirror any added/renamed key in <code>src/translations/en.ts</code> so <code>tsc --noEmit</code> passes.</td>
+                </tr>
+                <tr>
+                  <td><code>src/config/services.ts</code></td>
+                  <td>HomePage previews, ServicesPage, ServicesSection, PackagesPage, PackagesSection</td>
+                  <td>Verify <code>contactSubjectIndex</code> values still match <code>contact.form.subjectOptions</code> in both languages.</td>
+                </tr>
+                <tr>
+                  <td><code>src/lib/router.tsx</code> (<code>AppRoute</code>)</td>
+                  <td><code>App.tsx</code>, <code>prefetch.ts</code>, <code>Header.tsx</code>, <code>Footer.tsx</code>, <code>sitemap.xml</code></td>
+                  <td>Add matching <code>VALID_ROUTES</code> entry, page render switch case, SEO entry, and prefetch importer.</td>
+                </tr>
+                <tr>
+                  <td><code>src/index.css</code> (<code>.hero-editorial-fade*</code>)</td>
+                  <td><code>HeroSection.tsx</code> and all 4 inner pages via <code>PageHeader.tsx</code></td>
+                  <td>Visually inspect both light Hero photos AND the darker walnut Contact Hero after adjusting stops.</td>
+                </tr>
+                <tr>
+                  <td><code>server/contactService.ts</code></td>
+                  <td><code>server.ts</code>, <code>api/contact.ts</code>, <code>src/services/contactApi.ts</code>, <code>ContactSection.tsx</code></td>
+                  <td>Keep <code>ContactPayload</code> and <code>ContactApiResponse</code> codes synchronized with <code>src/types/index.ts</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 3: VISUAL DOCUMENTATION OF EVERY WEBSITE SECTION         -->
+        <!-- ================================================================ -->
+        <section id="sec-header" class="doc-section">
+          <p class="section-eyebrow">Section 03 · UI Component 01</p>
+          <h2>Header &amp; Mobile Navigation Drawer</h2>
+          <p class="section-lead">
+            The fixed top navigation bar adapts seamlessly between scroll position <code>0</code> and scrolled states
+            (<code>window.scrollY &gt; 28</code>), while keeping navigation legible over bright and dark Hero photographs on every route.
+          </p>
+
+          <div class="file-meta-bar">
+            <span class="meta-chip">Component: <code>src/layouts/Header.tsx</code></span>
+            <span class="meta-chip">Logo SVG: <code>src/components/BrandMark.tsx</code></span>
+            <span class="meta-chip">Copy: <code>nav.*</code> in <code>src/translations/{nl,en}.ts</code></span>
+            <span class="meta-chip">Visible on: <strong>All 5 routes</strong></span>
+          </div>
+
+          <div class="shot-grid">
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Desktop Header (scrollY = 0): floating frosted pill bar with BrandMark, 5 routes, NL/EN switch, and CTA over the Home Hero.">
+                <img src="assets/screenshots/home-hero-desktop.png" alt="Desktop Header floating over Home Hero" loading="lazy" />
+              </button>
+              <figcaption><span>Floating desktop Header at <code>scrollY = 0</code></span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Mobile Navigation Drawer opened via the floating hamburger button, showing numbered routes (01.–05.), NL/EN toggle, CTA, and contact links.">
+                <img src="assets/screenshots/mobile-menu-open.png" alt="Open mobile navigation drawer" loading="lazy" />
+              </button>
+              <figcaption><span>Mobile slide-in curtain drawer</span><span class="shot-cap-tag">390×844</span></figcaption>
+            </figure>
+          </div>
+
+          <h3>Two-State Visual Behavior</h3>
+          <ul>
+            <li><strong>Desktop Scroll-0 (<code>isScrolled === false</code>):</strong> Floats inside horizontal insets (<code>lg:px-6 xl:px-8 lg:pt-3.5</code>) as a frosted rounded bar (<code>lg:rounded-[14px] lg:bg-[#EAEDE5]/[0.82] lg:backdrop-blur-xl</code>) with a white hairline border and soft emerald shadow so links are always legible over photography.</li>
+            <li><strong>Desktop &amp; Mobile Scrolled (<code>scrollY &gt; 28</code>):</strong> Becomes a unified full-width bar (<code>bg-[#EAEDE5]/95 backdrop-blur-md</code>) with a subtle sage bottom border and reveals a live <code>2px</code> hairline scroll-progress bar powered by <code>useScroll()</code> + <code>useSpring()</code>.</li>
+            <li><strong>Mobile Scroll-0 (<code>&lt; 1024px</code>):</strong> Outer header is completely transparent so the Hero photo fills edge-to-edge; the BrandMark lockup and hamburger trigger sit inside matching translucent Warm Cream chips (<code>bg-[#EAEDE5]/[0.88] backdrop-blur-md</code>).</li>
+            <li><strong>Mobile Drawer:</strong> Animated right-edge curtain wipe (<code>clipPath: 'inset(0 0 0 100%)'</code> → <code>'inset(0 0 0 0%)'</code>), locks <code>document.body.style.overflow</code>, closes on Escape / backdrop tap / resize to <code>&gt;= 1024px</code>, and returns keyboard focus to the trigger button.</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-header"><span>src/layouts/Header.tsx — Floating Scroll-0 vs Scrolled Container</span><span class="lang">TSX</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code data-lang="tsx">className={`mx-auto flex w-full max-w-[1480px] items-center justify-between ... ${
+  isScrolled
+    ? 'h-[62px] sm:h-[64px] lg:h-[68px] lg:px-10 xl:px-12 lg:rounded-none lg:bg-transparent'
+    : 'h-[68px] sm:h-[74px] lg:h-[72px] lg:px-7 xl:px-9 lg:rounded-[14px] lg:bg-[#EAEDE5]/[0.82] lg:backdrop-blur-xl lg:border lg:border-[#FFFFFF]/70'
+}`}</code></pre>
+          </div>
+
+          <h3>How to Edit This Section</h3>
+          <ol>
+            <li><strong>Rename nav labels:</strong> Edit <code>nav.home</code>, <code>nav.about</code>, <code>nav.services</code>, <code>nav.packages</code>, <code>nav.contact</code>, and <code>nav.cta</code> in <strong>both</strong> <code>src/translations/nl.ts</code> and <code>src/translations/en.ts</code>.</li>
+            <li><strong>Add/remove a nav link:</strong> Update the <code>navItems</code> array (around line 108) in <code>src/layouts/Header.tsx</code> and register the route in <code>src/lib/router.tsx</code> and <code>src/App.tsx</code>.</li>
+            <li><strong>Adjust transparency / blur at scroll-0:</strong> Edit <code>lg:bg-[#EAEDE5]/[0.82]</code> and <code>lg:backdrop-blur-xl</code> on the inner container div (line 139).</li>
+            <li><strong>Update phone/email inside the mobile drawer:</strong> Change <code>SITE_CONFIG.contact</code> inside <code>src/config/site.ts</code>.</li>
+          </ol>
+        </section>
+
+        <section id="sec-hero" class="doc-section">
+          <p class="section-eyebrow">Section 03 · UI Component 02</p>
+          <h2>Home Hero Section &amp; Smooth Left Fade</h2>
+          <p class="section-lead">
+            The flagship <code>100svh</code> Home Hero pairs breakpoint-matched WebP studio photography with a
+            <strong>seamless horizontal warm-ivory-to-photograph fade</strong> on desktop, a 6-layer organic SVG wave on mobile,
+            dual CTAs, and a slim <code>38px</code> translucent floating bottom information strip.
+          </p>
+
+          <div class="file-meta-bar">
+            <span class="meta-chip">Component: <code>src/sections/HeroSection.tsx</code></span>
+            <span class="meta-chip">Gradient CSS: <code>src/index.css</code> (<code>.hero-editorial-fade</code>, <code>.mobile-hero-wave</code>)</span>
+            <span class="meta-chip">Desktop Img: <code>src/assets/images/heroes/home-desktop.webp</code></span>
+            <span class="meta-chip">Mobile Img: <code>src/assets/images/heroes/home-mobile.webp</code></span>
+          </div>
+
+          <div class="shot-grid">
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Home Hero on Desktop (1440×900): full-bleed WebP desk photograph, smooth horizontal cream fade, dual CTAs, and 38px frosted bottom info bar.">
+                <img src="assets/screenshots/home-hero-desktop.png" alt="Home Hero Desktop Screenshot" loading="lazy" />
+              </button>
+              <figcaption><span>Home Hero — Desktop with smooth left fade &amp; slim bar</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Home Hero on Mobile (390×844): vertical portrait WebP filling upper canvas behind floating Header, layered forest-to-cream SVG wave, zero-scroll text fit.">
+                <img src="assets/screenshots/home-hero-mobile.png" alt="Home Hero Mobile Screenshot" loading="lazy" />
+              </button>
+              <figcaption><span>Home Hero — Mobile with 6-layer SVG wave</span><span class="shot-cap-tag">390×844</span></figcaption>
+            </figure>
+          </div>
+
+          <h3>Key Structural Details</h3>
+          <ul>
+            <li><strong>Viewport fit (<code>.hero-viewport</code>):</strong> Locked to <code>100svh</code> (with <code>100vh</code> fallback and <code>max-height: 460px</code> landscape phone override) so every element fits above the fold with zero clipping.</li>
+            <li><strong>Dual-asset art direction:</strong> <code>&lt;motion.picture&gt;</code> swaps between <code>home-mobile.webp</code> (<code>896×1200</code>, <code>max-width: 1023px</code>) and <code>home-desktop.webp</code> (<code>1376×768</code>) with <code>fetchPriority="high"</code> and <code>decoding="sync"</code> for optimal LCP.</li>
+            <li><strong>Parallax depth:</strong> Subtle scroll transform (<code>y: 0% → 4%</code>, <code>scale: 1.02 → 1.08</code>), automatically disabled when <code>useReducedMotion()</code> is true.</li>
+            <li><strong>Flagship CTAs:</strong> Primary button uses <code>MagneticButton</code> + <code>KineticLabel</code> + <code>.btn-ink-sweep</code> linking to <code>/services</code>. Secondary frosted outlined button links to <code>/contact</code>.</li>
+            <li><strong>Bottom slim bar:</strong> Desktop renders a <code>lg:h-[38px]</code> translucent bar (<code>lg:bg-[#F7F5F0]/[0.58] lg:backdrop-blur-md</code>) displaying <code>copy.audienceNote</code>, italic <code>copy.tagline</code>, and the animated <code>Scroll</code> hairline cue (<code>.animate-scroll-cue</code>).</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-header"><span>src/sections/HeroSection.tsx — Desktop Fade &amp; Bottom Bar Markup</span><span class="lang">TSX</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code data-lang="tsx">{/* Desktop: Smooth warm-ivory left fade preserving sharp right-side photography */}
+&lt;div aria-hidden="true" className="hidden lg:block absolute inset-0 hero-editorial-fade" /&gt;
+
+{/* Bottom slim translucent floating information strip */}
+&lt;motion.div
+  className="pt-2 sm:pt-2.5 lg:pt-0 lg:h-[38px] flex items-center justify-between gap-3 lg:gap-6
+    lg:rounded-[6px] lg:bg-[#F7F5F0]/[0.58] lg:backdrop-blur-md
+    lg:border lg:border-[#253B32]/[0.09] lg:px-5"
+&gt;
+  &lt;span&gt;{copy.audienceNote}&lt;/span&gt;
+  &lt;span className="font-editorial italic"&gt;{copy.tagline}&lt;/span&gt;
+&lt;/motion.div&gt;</code></pre>
+          </div>
+        </section>
+
+        <section id="sec-page-header" class="doc-section">
+          <p class="section-eyebrow">Section 03 · UI Component 03</p>
+          <h2>Inner Page Heroes (About, Services, Packages, Contact)</h2>
+          <p class="section-lead">
+            All four inner routes (plus the 404 fallback) share <code>PageHeader.tsx</code> to guarantee identical editorial
+            rhythm, smooth left-to-right image fading, responsive <code>&lt;picture&gt;</code> swaps, and slim bottom scroll bars.
+          </p>
+
+          <div class="file-meta-bar">
+            <span class="meta-chip">Component: <code>src/components/PageHeader.tsx</code></span>
+            <span class="meta-chip">Copy: <code>pageHeaders.{about,services,packages,contact}</code></span>
+            <span class="meta-chip">Props: <code>tone</code> (<code>'light' | 'dark-edge'</code>), <code>accentTone</code></span>
+          </div>
+
+          <div class="shot-grid even">
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="About Hero (Desktop): uses accentTone='olive' and light warm-ivory fade.">
+                <img src="assets/screenshots/about-hero-desktop.png" alt="About Page Hero Desktop" loading="lazy" />
+              </button>
+              <figcaption><span><code>/about</code> — Desktop (<code>accentTone="olive"</code>)</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Services Hero (Desktop): uses default accentTone='forest' and light fade.">
+                <img src="assets/screenshots/services-hero-desktop.png" alt="Services Page Hero Desktop" loading="lazy" />
+              </button>
+              <figcaption><span><code>/services</code> — Desktop (<code>accentTone="forest"</code>)</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Packages Hero (Desktop): uses accentTone='sage' and light fade over bright desk stationery.">
+                <img src="assets/screenshots/packages-hero-desktop.png" alt="Packages Page Hero Desktop" loading="lazy" />
+              </button>
+              <figcaption><span><code>/packages</code> — Desktop (<code>accentTone="sage"</code>)</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Contact Hero (Desktop): uses tone='dark-edge' (.hero-editorial-fade-dark) and accentTone='gold' for contrast over the rich walnut desk photograph.">
+                <img src="assets/screenshots/contact-hero-desktop.png" alt="Contact Page Hero Desktop" loading="lazy" />
+              </button>
+              <figcaption><span><code>/contact</code> — Desktop (<code>tone="dark-edge"</code>, <code>gold</code>)</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="shot-grid even">
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="About Hero on Mobile (390×844)."><img src="assets/screenshots/about-hero-mobile.png" alt="About Hero Mobile" loading="lazy" /></button>
+              <figcaption><span><code>/about</code> — Mobile</span><span class="shot-cap-tag">390×844</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Services Hero on Mobile (390×844)."><img src="assets/screenshots/services-hero-mobile.png" alt="Services Hero Mobile" loading="lazy" /></button>
+              <figcaption><span><code>/services</code> — Mobile</span><span class="shot-cap-tag">390×844</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Packages Hero on Mobile (390×844)."><img src="assets/screenshots/packages-hero-mobile.png" alt="Packages Hero Mobile" loading="lazy" /></button>
+              <figcaption><span><code>/packages</code> — Mobile</span><span class="shot-cap-tag">390×844</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Contact Hero on Mobile (390×844)."><img src="assets/screenshots/contact-hero-mobile.png" alt="Contact Hero Mobile" loading="lazy" /></button>
+              <figcaption><span><code>/contact</code> — Mobile</span><span class="shot-cap-tag">390×844</span></figcaption>
+            </figure>
+          </div>
+
+          <h3>Per-Page Accent Map</h3>
+          <p>
+            Each inner route retains the same editorial layout DNA while getting a subtle eyebrow hairline/dot color via
+            <code>DESKTOP_EYEBROW_ACCENTS</code> inside <code>src/components/PageHeader.tsx</code>:
+            <code>forest</code> (<code>#3E5847</code>), <code>olive</code> (<code>#465F4C</code>),
+            <code>sage</code> (<code>#5B6B50</code>), and <code>gold</code> (<code>#6E5B32</code> / <code>#8B713D</code>).
+            Clicking the bottom-bar scroll button smoothly scrolls to <code>el.offsetTop + el.offsetHeight - 60</code>.
+          </p>
+        </section>
+
+        <section id="sec-intro" class="doc-section">
+          <p class="section-eyebrow">Section 03 · UI Component 04</p>
+          <h2>Home Intro Section (3 Pillars)</h2>
+          <p class="section-lead">
+            A calm white editorial band immediately beneath the Home Hero introducing the firm’s three pillars:
+            clarity, personal guidance, and scalable support.
+          </p>
+
+          <div class="file-meta-bar">
+            <span class="meta-chip">Component: <code>src/sections/IntroSection.tsx</code></span>
+            <span class="meta-chip">Copy: <code>intro.*</code> in <code>src/translations/{nl,en}.ts</code></span>
+            <span class="meta-chip">Motion: <code>MaskedText</code> + <code>DraftedRule</code></span>
+          </div>
+
+          <figure class="shot-figure" style="margin:14px 0 18px;">
+            <button type="button" data-lightbox data-caption="Home Intro Section (Desktop 1440×900): two-column heading/description header above a drafted hairline rule and 3 numbered highlight pillars.">
+              <img src="assets/screenshots/home-intro-desktop.png" alt="Home Intro Section Desktop" loading="lazy" />
+            </button>
+            <figcaption><span>Intro Section — white band with 3 highlight columns</span><span class="shot-cap-tag">1440×900</span></figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Desktop layout:</strong> 12-column header split (<code>lg:col-span-6</code> headline / <code>lg:col-span-6</code> intro paragraphs), full-width <code>DraftedRule</code>, then 3 equal columns (<code>md:grid-cols-3</code>).</li>
+            <li><strong>Mobile layout:</strong> Stacks vertically with <code>divide-y divide-[#C5D0C0]</code> separators and a subtle <code>2px</code> sage vertical left accent line beside each pillar.</li>
+            <li><strong>How to edit:</strong> Update <code>intro.eyebrow</code>, <code>intro.title</code>, <code>intro.description</code>, <code>intro.supporting</code>, and the <code>intro.highlights</code> array (3 items) in both translation files.</li>
+          </ul>
+        </section>
+
+        <section id="sec-services" class="doc-section">
+          <p class="section-eyebrow">Section 03 · UI Component 05</p>
+          <h2>Services Sections (Home Preview, Core 01–04 &amp; Extra 01–06)</h2>
+          <p class="section-lead">
+            Services appear in two places: a concise preview band on <code>HomePage.tsx</code> and the complete catalogue
+            on <code>ServicesPage.tsx</code> backed by <code>CORE_SERVICE_CATEGORIES</code> and <code>EXTRA_SERVICES</code>.
+          </p>
+
+          <div class="file-meta-bar">
+            <span class="meta-chip">Data: <code>src/config/services.ts</code></span>
+            <span class="meta-chip">Home Preview: <code>src/pages/HomePage.tsx</code></span>
+            <span class="meta-chip">Core Page: <code>src/pages/ServicesPage.tsx</code></span>
+            <span class="meta-chip">Extra Cards: <code>src/sections/ServicesSection.tsx</code></span>
+          </div>
+
+          <div class="shot-grid three">
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Home Services Preview (Desktop): shows the first 3 core categories with links into /services.">
+                <img src="assets/screenshots/home-services-preview-desktop.png" alt="Home Services Preview" loading="lazy" />
+              </button>
+              <figcaption><span>Home Preview</span><span class="shot-cap-tag">Desktop</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Services Page Core Categories (01–04): 2-column grid on desktop (accordion on mobile) with direct Contact inquiry links.">
+                <img src="assets/screenshots/services-core-desktop.png" alt="Services Page Core Categories" loading="lazy" />
+              </button>
+              <figcaption><span>Core Categories (01–04)</span><span class="shot-cap-tag">Desktop</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Additional Advisory Services (01–06): SpotlightCard hover glow + top olive rule draw + preselected subject routing to /contact.">
+                <img src="assets/screenshots/services-extra-desktop.png" alt="Additional Advisory Services Grid" loading="lazy" />
+              </button>
+              <figcaption><span>Advisory Cards (01–06)</span><span class="shot-cap-tag">Desktop</span></figcaption>
+            </figure>
+          </div>
+
+          <h3>Interactive Subject Preselection</h3>
+          <p>
+            Every “Inquire” button routes via <code>navigate('/contact', { state: { preselectedSubjectIndex, focusForm: true } })</code>.
+            Inside <code>src/sections/ServicesSection.tsx</code>, <code>getContactSubjectIndexForService(serviceId)</code> maps each
+            extra service ID to the exact zero-based index in <code>contact.form.subjectOptions</code>:
+          </p>
+          <div class="code-block">
+            <div class="code-header"><span>src/sections/ServicesSection.tsx — Subject Index Mapping</span><span class="lang">TS</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code data-lang="ts">function getContactSubjectIndexForService(serviceId: string): number {
+  switch (serviceId) {
+    case 'business-plans':
+    case 'startup-guidance':
+    case 'kvk-registration': return 3;
+    case 'payroll':
+    case 'wbso-subsidies':   return 4;
+    case 'financial-reports': return 2;
+    default:                  return 5;
+  }
+}</code></pre>
+          </div>
+          <p>
+            Each extra service card wraps content inside <code>&lt;SpotlightCard glowColor="rgba(197, 208, 192, 0.36)" radius={320}&gt;</code>
+            with a CSS top olive hairline sweep on hover (<code>scale-x-0 → group-hover:scale-x-100</code>).
+          </p>
+        </section>
+
+        <section id="sec-about" class="doc-section">
+          <p class="section-eyebrow">Section 03 · UI Component 06</p>
+          <h2>About Founder Section &amp; Home Preview</h2>
+          <p class="section-lead">
+            Tells Shaghayegh Safari’s story using a sticky left visual + career milestone ledger paired with editorial paragraphs on the right.
+          </p>
+
+          <div class="file-meta-bar">
+            <span class="meta-chip">Component: <code>src/sections/AboutSection.tsx</code></span>
+            <span class="meta-chip">Home Preview: <code>src/pages/HomePage.tsx</code> (uses <code>about-sage-studio.webp</code>)</span>
+            <span class="meta-chip">Founder Portrait: <code>/assets/aistudio/image_1252913f.png</code></span>
+          </div>
+
+          <div class="shot-grid even">
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Home About Preview (Desktop): displays about-sage-studio.webp beside a short intro and .btn-sage-slide button linking to /about.">
+                <img src="assets/screenshots/home-about-preview-desktop.png" alt="Home About Preview Desktop" loading="lazy" />
+              </button>
+              <figcaption><span>Home About Preview (<code>about-sage-studio.webp</code>)</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="About Page Story (Desktop): sticky portrait column with layered sage backing card, LinkedIn link, milestone ledger, and highlighted Finovion paragraph.">
+                <img src="assets/screenshots/about-story-desktop.png" alt="About Page Story Desktop" loading="lazy" />
+              </button>
+              <figcaption><span>About Page Full Story (<code>image_1252913f.png</code>)</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+          </div>
+
+          <ul>
+            <li><strong>Two distinct milestone layouts:</strong> Mobile/tablet (<code>&lt; lg</code>) renders a vertical timeline with circular node dots; desktop (<code>lg+</code>) renders a 12-column ledger table separated by hairline borders.</li>
+            <li><strong>Special paragraph styling:</strong> Inside <code>copy.paragraphs.map(...)</code>, index <code>0</code> renders in large editorial serif, any paragraph containing <code>'Finovion'</code> gets a sage left border callout box, and the final paragraph renders in bold Deep Forest Green.</li>
+            <li><strong>Hardcoded path caution:</strong> Line 43 of <code>src/sections/AboutSection.tsx</code> directly uses <code>src="/assets/aistudio/image_1252913f.png"</code> rather than reading from <code>SITE_CONFIG.assets</code> (also noted in <a href="#audit-notes">Audit Notes</a>).</li>
+          </ul>
+        </section>
+
+        <section id="sec-packages" class="doc-section">
+          <p class="section-eyebrow">Section 03 · UI Component 07</p>
+          <h2>Packages Section &amp; Comparison Ledger</h2>
+          <p class="section-lead">
+            Displays the three client-approved packages — <strong>Basis</strong>, <strong>Compleet</strong> (featured in Deep Forest Green),
+            and <strong>Premium</strong> — with zero invented pricing, a Home-matched 3-tab switcher on mobile/tablet (<code>&lt; lg</code>),
+            and a redesigned grouped editorial comparison ledger on <code>/packages</code> with zero horizontal scrolling on mobile.
+          </p>
+
+          <div class="file-meta-bar">
+            <span class="meta-chip">Data: <code>PACKAGES</code> in <code>src/config/services.ts</code></span>
+            <span class="meta-chip">Cards / Mobile Tab Switcher: <code>src/sections/PackagesSection.tsx</code></span>
+            <span class="meta-chip">Comparison Ledger: <code>src/pages/PackagesPage.tsx</code></span>
+          </div>
+
+          <div class="shot-grid">
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Packages Page 3-Column Grid (Desktop): Basis (white), Compleet (featured Deep Forest Green), Premium (white).">
+                <img src="assets/screenshots/packages-cards-desktop.png" alt="Packages 3-Column Desktop Grid" loading="lazy" />
+              </button>
+              <figcaption><span>Desktop 3-Column Package Cards</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Earlier mobile layout capture before the upgrade to the unified Basis | Compleet | Premium 3-tab switcher matching the Home page.">
+                <img src="assets/screenshots/packages-accordion-mobile.png" alt="Packages Mobile Layout Reference" loading="lazy" />
+              </button>
+              <figcaption><span>Previous Mobile Layout (Now Tab Switcher)</span><span class="shot-cap-tag">390×844</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="shot-grid even">
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Home Packages Preview (Desktop): compact summary cards linking into /packages.">
+                <img src="assets/screenshots/home-packages-preview-desktop.png" alt="Home Packages Preview Desktop" loading="lazy" />
+              </button>
+              <figcaption><span>Home Packages Preview</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Package Comparison Reference (Desktop): upgraded in the live source to a framed grouped matrix (01 Basis, 02 Extra in Compleet, 03 Extra in Premium) with footer tier CTAs.">
+                <img src="assets/screenshots/packages-compare-desktop.png" alt="Packages Comparison Table Desktop" loading="lazy" />
+              </button>
+              <figcaption><span>Comparison Matrix Reference (<code>/packages</code>)</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+          </div>
+
+          <ul>
+            <li><strong>Unified mobile/tablet tab switcher (<code>PackagesSection.tsx</code>):</strong> Below <code>lg</code> (<code>1024px</code>), visitors switch cleanly between <code>Basis</code>, <code>Compleet</code> (default active), and <code>Premium</code> inside a single animated showcase card matching the Home page preview.</li>
+            <li><strong>Grouped editorial comparison ledger (<code>PackagesPage.tsx</code>):</strong> Rows from <code>copy.packageCompare.rows</code> are partitioned dynamically into three cumulative stages — <code>01 · Basis</code>, <code>02 · Extra in Compleet</code> / <code>Added in Compleet</code>, and <code>03 · Extra in Premium</code> / <code>Added in Premium</code>.</li>
+            <li><strong>Mobile vs. desktop comparison:</strong> On mobile (<code>&lt; md</code>), a 3-tab selector (with factual <code>x/11</code> counts) drives one calm hairline-ruled ledger (no nested cards, no repeated tier labels, zero horizontal scrolling) plus a synced full-width selection CTA. On <code>md+</code>, a framed full-width <code>table-fixed</code> matrix displays a Deep Forest Green <code>Compleet</code> header column, unboxed <code>Inbegrepen</code>/<code>Niet inbegrepen</code> legend, clickable <code>compareNote</code> link to <code>/contact</code>, and footer selection buttons for each tier.</li>
+            <li><strong>Featured tier logic:</strong> Setting <code>featured: true</code> on a package inside <code>src/config/services.ts</code> switches its card surface to Deep Forest Green (<code>#253B32</code>), displays the sage accent bar and badge, and uses a bright white CTA.</li>
+            <li><strong>Inheritance labels &amp; zero fabricated pricing:</strong> <code>Compleet</code> and <code>Premium</code> use <code>inheritsLabel</code>. Pricing is intentionally omitted until verified rates are supplied.</li>
+          </ul>
+        </section>
+
+        <section id="sec-promise" class="doc-section">
+          <p class="section-eyebrow">Section 03 · UI Component 08</p>
+          <h2>Brand Promise &amp; Soft Sage CTA Band</h2>
+          <p class="section-lead">
+            Anchors the lower portion of the Home page with a high-contrast Deep Forest Green brand promise paired with the linen
+            ledger still-life photograph, followed immediately by a Soft Sage call-to-action strip.
+          </p>
+
+          <div class="file-meta-bar">
+            <span class="meta-chip">Component: <code>src/sections/PromiseSection.tsx</code></span>
+            <span class="meta-chip">Image: <code>src/assets/images/sections/promise-sage-stilllife.webp</code></span>
+            <span class="meta-chip">Copy: <code>promise.*</code> &amp; <code>ctaBand.*</code></span>
+          </div>
+
+          <div class="shot-grid even">
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Deep Forest Green Promise Band (Desktop): bold serif statement beside the parallax ledger WebP still-life.">
+                <img src="assets/screenshots/home-promise-desktop.png" alt="Home Promise Band Desktop" loading="lazy" />
+              </button>
+              <figcaption><span>Deep Forest Promise Band (<code>#253B32</code>)</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Soft Sage CTA Band above the global Footer: uses .btn-elevate button linking to /contact.">
+                <img src="assets/screenshots/home-cta-footer-desktop.png" alt="Soft Sage CTA Band and Footer Desktop" loading="lazy" />
+              </button>
+              <figcaption><span>Soft Sage CTA Band &amp; Footer Transition</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+          </div>
+          <p>
+            The ledger image uses <code>&lt;CurtainImage parallax parallaxDistance={18} /&gt;</code> with a crisp clip-path entrance.
+            The CTA band button uses <code>.btn-elevate</code> (gentle <code>-2px</code> hover lift + shadow) and routes to <code>/contact</code>.
+          </p>
+        </section>
+
+        <section id="sec-contact" class="doc-section">
+          <p class="section-eyebrow">Section 03 · UI Component 09</p>
+          <h2>Contact Details &amp; Anti-Bot Inquiry Form</h2>
+          <p class="section-lead">
+            A two-column contact layout combining direct contact actions (copy-to-clipboard email, international <code>+31</code> phone link,
+            LinkedIn, city) with a fully validated bilingual inquiry form protected by a honeypot and random-addition math captcha.
+          </p>
+
+          <div class="file-meta-bar">
+            <span class="meta-chip">Component: <code>src/sections/ContactSection.tsx</code></span>
+            <span class="meta-chip">API Client: <code>src/services/contactApi.ts</code></span>
+            <span class="meta-chip">Server Logic: <code>server/contactService.ts</code></span>
+            <span class="meta-chip">Form ID: <code>#contact-form</code></span>
+          </div>
+
+          <div class="shot-grid">
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Contact Section on Desktop (1440×900): direct contact details beside the white inquiry card containing the math anti-bot verification and .btn-sheen submit button.">
+                <img src="assets/screenshots/contact-form-desktop.png" alt="Contact Form Desktop" loading="lazy" />
+              </button>
+              <figcaption><span>Contact Info &amp; Form Card (Desktop)</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Contact Form on Mobile (390×844): stacked layout with touch-friendly 48px inputs and accessible math verification field.">
+                <img src="assets/screenshots/contact-form-mobile.png" alt="Contact Form Mobile" loading="lazy" />
+              </button>
+              <figcaption><span>Contact Form (Mobile)</span><span class="shot-cap-tag">390×844</span></figcaption>
+            </figure>
+          </div>
+
+          <h3>Form Fields &amp; Anti-Bot Defenses</h3>
+          <ul>
+            <li><strong>Hidden honeypot (<code>#contact-website</code>):</strong> Off-screen field invisible to humans; if populated by bots, the backend silently returns <code>400 SPAM_DETECTED</code> without calling Resend.</li>
+            <li><strong>Visible fields:</strong> <code>#contact-fullName</code> (required), <code>#contact-email</code> (required + regex), <code>#contact-phone</code> (optional), <code>#contact-preferredDate</code> (optional <code>type="date"</code>), <code>#contact-subject</code> (dropdown preselectable from router state), and <code>#contact-message</code> (required, min 10 chars).</li>
+            <li><strong>Random addition captcha (<code>#contact-captchaAnswer</code>):</strong> Fetched from <code>GET /api/contact/challenge</code> (<code>a ∈ [1..12]</code>, <code>b ∈ [1..9]</code>) with a signed HMAC-SHA256 token (15-min expiry). Refresh button fetches a fresh sum; submit stays guarded until the user answers accurately.</li>
+            <li><strong>Submit button:</strong> Uses <code>.btn-sheen</code> diagonal light sweep on hover.</li>
+            <li><strong>Honest server status:</strong> If <code>RESEND_API_KEY</code>, <code>CONTACT_TO_EMAIL</code>, or <code>CONTACT_FROM_EMAIL</code> is missing, the UI shows a truthful unconfigured error notice rather than faking delivery.</li>
+          </ul>
+        </section>
+
+        <section id="sec-footer" class="doc-section">
+          <p class="section-eyebrow">Section 03 · UI Component 10</p>
+          <h2>Global Footer, Privacy Modal &amp; Floating Mail Button</h2>
+          <p class="section-lead">
+            Every page closes with the Deep Forest Green Footer, wired to an accessible GDPR Privacy Modal and complemented
+            by a right-edge floating contact button with a live scroll-progress SVG ring.
+          </p>
+
+          <div class="file-meta-bar">
+            <span class="meta-chip">Footer: <code>src/layouts/Footer.tsx</code></span>
+            <span class="meta-chip">Modal: <code>src/components/PrivacyModal.tsx</code></span>
+            <span class="meta-chip">Floating CTA: <code>src/components/motion/ScrollProgressButton.tsx</code></span>
+          </div>
+
+          <div class="shot-grid">
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Global Footer (Desktop 1440×900): 3-column layout with brand mark, navigation, contact details (+31 phone icon, email, LinkedIn), Privacy Notice link, NL/EN switch, and Back to top.">
+                <img src="assets/screenshots/footer-desktop.png" alt="Global Footer Desktop" loading="lazy" />
+              </button>
+              <figcaption><span>Global Footer — Desktop (<code>#253B32</code>)</span><span class="shot-cap-tag">1440×900</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Global Footer (Mobile 390×844): stacked sections with hairline dividers and 2-column compact navigation list.">
+                <img src="assets/screenshots/footer-mobile.png" alt="Global Footer Mobile" loading="lazy" />
+              </button>
+              <figcaption><span>Global Footer — Mobile</span><span class="shot-cap-tag">390×844</span></figcaption>
+            </figure>
+          </div>
+
+          <ul>
+            <li><strong>Conditional registration fields:</strong> KvK and BTW lines only render when <code>SITE_CONFIG.contact.kvkNumber</code> / <code>btwNumber</code> are non-empty.</li>
+            <li><strong>No street address in Footer:</strong> Displays only <code>Shaghayegh Safari · Tilburg, The Netherlands</code> (per client request, no physical street address or website URL is printed in the footer).</li>
+            <li><strong>Privacy Modal:</strong> Triggered via footer button; implements <code>role="dialog"</code>, <code>aria-modal="true"</code>, body scroll lock, Escape dismissal, and focus restoration.</li>
+            <li><strong>Floating Mail Button (<code>ScrollProgressButton.tsx</code>):</strong> Appears after scrolling past <code>320px</code>, hides automatically when <code>#contact-form</code> enters view (via <code>IntersectionObserver</code>), expands label on desktop hover, and routes to <code>/contact</code>.</li>
+          </ul>
+        </section>
+
+
+        <!-- ================================================================ -->
+        <!-- SECTION 4: DESIGN SYSTEM, GRADIENTS & ASSET MANAGEMENT           -->
+        <!-- ================================================================ -->
+        <section id="design-system" class="doc-section">
+          <p class="section-eyebrow">Section 04 · Design System</p>
+          <h2>Styling, Color Palette, Typography &amp; Tokens</h2>
+          <p class="section-lead">
+            Global styles live in <code>src/index.css</code> using Tailwind CSS v4 (<code>@import "tailwindcss";</code>),
+            <code>@theme</code> design tokens, <code>:root</code> CSS variables, six custom button hover systems, and keyframe animations.
+            Click any color swatch below to copy its HEX code.
+          </p>
+
+          <h3>Official Color Palette (Click to Copy HEX)</h3>
+          <div class="swatch-grid">
+            <button type="button" class="swatch-card" data-hex="#253B32">
+              <div class="swatch-color" style="background:#253B32;"></div>
+              <div class="swatch-info"><span class="swatch-name">Deep Forest Green</span><span class="swatch-hex">#253B32</span><span class="swatch-use">Primary headings, Footer, Promise band, Featured package</span></div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#173D30">
+              <div class="swatch-color" style="background:#173D30;"></div>
+              <div class="swatch-info"><span class="swatch-name">Hero Forest</span><span class="swatch-hex">#173D30</span><span class="swatch-use">Desktop Hero H1, Header wordmark, mobile wave base</span></div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#526B57">
+              <div class="swatch-color" style="background:#526B57;"></div>
+              <div class="swatch-info"><span class="swatch-name">Olive Green</span><span class="swatch-hex">#526B57</span><span class="swatch-use">Eyebrows, buttons, accents, scroll-progress hairline</span></div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#91A58E">
+              <div class="swatch-color" style="background:#91A58E;"></div>
+              <div class="swatch-info"><span class="swatch-name">Sage Green</span><span class="swatch-hex">#91A58E</span><span class="swatch-use">Subtle borders, dividers, footer icons, muted labels</span></div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#C5D0C0">
+              <div class="swatch-color" style="background:#C5D0C0;"></div>
+              <div class="swatch-info"><span class="swatch-name">Soft Sage</span><span class="swatch-hex">#C5D0C0</span><span class="swatch-use">CTA band tint, selection highlight, card backing</span></div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#EAEDE5">
+              <div class="swatch-color" style="background:#EAEDE5;"></div>
+              <div class="swatch-info"><span class="swatch-name">Warm Cream</span><span class="swatch-hex">#EAEDE5</span><span class="swatch-use">Main page canvas, Hero base, frosted Header tint</span></div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#F3F1EB">
+              <div class="swatch-color" style="background:#F3F1EB;"></div>
+              <div class="swatch-info"><span class="swatch-name">Warm Ivory</span><span class="swatch-hex">#F3F1EB</span><span class="swatch-use">Desktop horizontal Hero fade RGB(243, 241, 235)</span></div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#F7F5F0">
+              <div class="swatch-color" style="background:#F7F5F0;"></div>
+              <div class="swatch-info"><span class="swatch-name">Frosted Strip Ivory</span><span class="swatch-hex">#F7F5F0</span><span class="swatch-use">Slim 38px Hero bottom bar at 58% opacity</span></div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#FFFFFF">
+              <div class="swatch-color" style="background:#FFFFFF;"></div>
+              <div class="swatch-info"><span class="swatch-name">Pure White</span><span class="swatch-hex">#FFFFFF</span><span class="swatch-use">Cards, Intro/About bands, Form container surface</span></div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#1D2227">
+              <div class="swatch-color" style="background:#1D2227;"></div>
+              <div class="swatch-info"><span class="swatch-name">Deep Charcoal</span><span class="swatch-hex">#1D2227</span><span class="swatch-use">Primary body copy across all light surfaces</span></div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#4F5954">
+              <div class="swatch-color" style="background:#4F5954;"></div>
+              <div class="swatch-info"><span class="swatch-name">Muted Slate</span><span class="swatch-hex">#4F5954</span><span class="swatch-use">Secondary paragraphs, captions, metadata labels</span></div>
+            </button>
+            <button type="button" class="swatch-card" data-hex="#8B713D">
+              <div class="swatch-color" style="background:#8B713D;"></div>
+              <div class="swatch-info"><span class="swatch-name">Muted Gold</span><span class="swatch-hex">#8B713D</span><span class="swatch-use">Contact Hero accent line/dot (<code>accentTone="gold"</code>)</span></div>
+            </button>
+          </div>
+
+          <h3>Typography System</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Role</th><th>Family</th><th>Weights Loaded</th><th>Where Used</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Display / Editorial Serif</strong></td><td><code>"Cormorant Garamond", Georgia, serif</code></td><td>400, 500, 600 (+ italic)</td><td><code>h1, h2, h3</code>, <code>.font-editorial</code>, Hero taglines, wordmark, package names.</td></tr>
+                <tr><td><strong>UI / Body Sans-Serif</strong></td><td><code>"Manrope", system-ui, sans-serif</code></td><td>400, 500, 600, 700</td><td>Body text (<code>16px</code>, line-height <code>1.65</code>), buttons, eyebrows, forms, tables.</td></tr>
+                <tr><td><strong>Numeric Alignment</strong></td><td><code>.tabular-nums</code></td><td>Inherits Manrope</td><td>Phone numbers, dates, KvK/BTW fields, milestone years, index numbers (<code>01–06</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Six Purpose-Built Button Hover Classes (<code>src/index.css</code>)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Class Name</th><th>Visual Effect</th><th>Assigned To</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>.btn-ink-sweep</code></td><td>Rising Deep Forest curtain fill (<code>translateY(102% → 0%)</code>, 380ms)</td><td>Flagship Home Hero primary CTA (<code>/services</code>)</td></tr>
+                <tr><td><code>.btn-tonal</code></td><td>Quiet tonal darken + subtle shadow + <code>scale(0.985)</code> active press</td><td>Header CTA &amp; mobile drawer CTA</td></tr>
+                <tr><td><code>.btn-sage-slide</code></td><td>Horizontal Soft Sage wash (<code>translateX(-102% → 0%)</code>, 340ms)</td><td>Secondary editorial buttons (e.g. Home About preview)</td></tr>
+                <tr><td><code>.btn-elevate</code></td><td>Gentle <code>-2px</code> vertical lift + deeper drop shadow</td><td>Lower-page Soft Sage CTA band</td></tr>
+                <tr><td><code>.btn-sheen</code></td><td>Diagonal translucent light sheen sweep (560ms)</td><td>Contact Form submit button</td></tr>
+                <tr><td><code>.btn-outline-fill</code></td><td>Crisp outlined button inverting to solid <code>#253B32</code></td><td>Standard package cards (Basis &amp; Premium)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Keyframes, Texture &amp; Accessibility Rules</h3>
+          <ul>
+            <li><strong><code>.paper-grain</code>:</strong> Ultra-subtle inline SVG <code>feTurbulence</code> fractal noise overlay (180×180px tile, <code>pointer-events: none</code>) rendered in <code>App.tsx</code> to give light surfaces a tactile linen feel.</li>
+            <li><strong><code>@keyframes scroll-cue-glide</code> (<code>.animate-scroll-cue</code>):</strong> Continuous <code>2.2s</code> vertical hairline indicator inside the Home Hero bottom bar.</li>
+            <li><strong><code>@keyframes brand-bar-wave-1/2/3</code> (<code>.brand-bar-pulse-*</code>):</strong> Gentle periodic <code>6s</code> wave pulsing the three ascending bars inside the Header <code>&lt;BrandMark animate /&gt;</code>.</li>
+            <li><strong>Reduced motion:</strong> Global <code>@media (prefers-reduced-motion: reduce)</code> disables smooth scroll and clamps all CSS animation/transition durations to <code>0.01ms</code>; React Motion components honor <code>&lt;MotionConfig reducedMotion="user"&gt;</code>.</li>
+          </ul>
+        </section>
+
+        <section id="gradients-glass" class="doc-section">
+          <p class="section-eyebrow">Section 04 · Visual Overlays</p>
+          <h2>Gradients, Mobile Wave &amp; Glassmorphism</h2>
+          <p class="section-lead">
+            Instead of heavy opaque boxes covering photography, the site uses precisely calibrated multi-stop horizontal fades on desktop,
+            a 6-layer inline SVG organic wave on mobile, and soft frosted glass strictly on the Header and slim Hero bottom strip.
+          </p>
+
+          <h3>Desktop Smooth Left-Side Fade (<code>&gt;= 1024px</code> &amp; <code>&gt;= 1440px</code>)</h3>
+          <p>
+            Nine easing stops smoothly dissolve Warm Ivory (<code>rgba(243, 241, 235, ...)</code>) into complete transparency,
+            eliminating hard vertical seams while keeping right-side studio photography sharp. Contact uses the slightly stronger
+            <code>.hero-editorial-fade-dark</code> variant for readability over darker walnut wood.
+          </p>
+          <div class="code-block">
+            <div class="code-header"><span>src/index.css — .hero-editorial-fade (1024px &amp; 1440px)</span><span class="lang">CSS</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code data-lang="css">@media (min-width: 1024px) {
+  .hero-editorial-fade {
+    background: linear-gradient(
+      90deg,
+      rgba(243, 241, 235, 0.94) 0%,
+      rgba(243, 241, 235, 0.91) 15%,
+      rgba(243, 241, 235, 0.84) 26%,
+      rgba(243, 241, 235, 0.71) 36%,
+      rgba(243, 241, 235, 0.52) 45%,
+      rgba(243, 241, 235, 0.31) 54%,
+      rgba(243, 241, 235, 0.14) 63%,
+      rgba(243, 241, 235, 0.04) 71%,
+      rgba(243, 241, 235, 0) 78%
+    );
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero-editorial-fade {
+    /* Pulls full transparency slightly left (73%) on wide displays */
+    background: linear-gradient(90deg, rgba(243,241,235,0.94) 0%, /* ... */ rgba(243,241,235,0) 73%);
+  }
+}</code></pre>
+          </div>
+
+          <h3>Mobile 6-Layer Organic Wave (<code>&lt; 768px</code>)</h3>
+          <p>
+            Defined in <code>src/index.css</code> under <code>@media (max-width: 767px)</code> as <code>.mobile-hero-wave</code>
+            (<code>height: clamp(132px, 34vw, 190px)</code>). Renders an embedded data-URI SVG combining six curved gradient layers
+            in Forest Green (<code>#173D30</code>), Olive (<code>#78866A</code>), Sage (<code>#B9C5A8</code>), Soft Gold accents
+            (<code>#C5A66A</code>), and Warm Cream (<code>#F1EBDD</code> → <code>#EAEDE5</code>) with fine gold stroke highlights.
+            Tablet (<code>768px–1023px</code>) skips this SVG and uses Tailwind’s softer cream feather gradient instead.
+          </p>
+
+          <h3>Glassmorphism Surfaces</h3>
+          <ul>
+            <li><strong>Header desktop scroll-0:</strong> <code>bg-[#EAEDE5]/[0.82] backdrop-blur-xl border-white/70</code></li>
+            <li><strong>Header mobile scroll-0 chips:</strong> <code>bg-[#EAEDE5]/[0.88] backdrop-blur-md border-[#253B32]/12</code></li>
+            <li><strong>Hero slim 38px bottom strip:</strong> <code>bg-[#F7F5F0]/[0.58] backdrop-blur-md border-[#253B32]/[0.09]</code> + subtle inset top specular highlight</li>
+            <li><strong>Secondary Hero CTA button:</strong> <code>bg-[#FFFFFF]/65 backdrop-blur-sm</code></li>
+          </ul>
+        </section>
+
+        <section id="assets" class="doc-section">
+          <p class="section-eyebrow">Section 04 · Media Inventory</p>
+          <h2>Image &amp; Asset Management (All 16 Active Assets)</h2>
+          <p class="section-lead">
+            All 16 active brand assets have been copied into <code>Project Documentation/assets/images/</code> for live offline previews below.
+            Original repository files remain completely untouched. Click any image to inspect full-size.
+          </p>
+
+          <div class="callout info">
+            <strong>Historical Uploads Note:</strong> The project’s <code>public/assets/aistudio/</code> folder also holds older unreferenced uploaded files.
+            Only <strong>3 PNG files</strong> are actively referenced by code: <code>image_1252913f.png</code> (About portrait),
+            <code>image_abf65c55.png</code> (<code>SITE_CONFIG.assets.logoLightBg</code>), and <code>image_3c96c4cd.png</code> (<code>SITE_CONFIG.assets.logoDarkBg</code>).
+            The live UI renders the crisp vector <code>&lt;BrandMark /&gt;</code> SVG rather than those PNG logos.
+          </div>
+
+          <div class="asset-grid">
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="home-desktop.webp — 1376×768 (16:9), 58 KB — Home Hero Desktop"><img src="assets/images/home-desktop.webp" alt="home-desktop.webp" loading="lazy" /></div>
+              <div class="asset-meta"><strong>home-desktop.webp</strong><code>src/assets/images/heroes/</code><br />1376×768 (≈1.79:1) · 58 KB · WebP<br />Used by: <code>HeroSection.tsx</code> (&gt;=1024px)</div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="home-mobile.webp — 896×1200 (3:4), 59 KB — Home Hero Mobile/Tablet"><img src="assets/images/home-mobile.webp" alt="home-mobile.webp" loading="lazy" /></div>
+              <div class="asset-meta"><strong>home-mobile.webp</strong><code>src/assets/images/heroes/</code><br />896×1200 (≈3:4) · 59 KB · WebP<br />Used by: <code>HeroSection.tsx</code> (&lt;1024px)</div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="about-desktop.webp — 1376×768, 130 KB — About Hero Desktop"><img src="assets/images/about-desktop.webp" alt="about-desktop.webp" loading="lazy" /></div>
+              <div class="asset-meta"><strong>about-desktop.webp</strong><code>src/assets/images/heroes/</code><br />1376×768 (≈1.79:1) · 130 KB · WebP<br />Used by: <code>AboutPage.tsx</code> (&gt;=1024px)</div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="about-mobile.webp — 896×1200, 64 KB — About Hero Mobile/Tablet"><img src="assets/images/about-mobile.webp" alt="about-mobile.webp" loading="lazy" /></div>
+              <div class="asset-meta"><strong>about-mobile.webp</strong><code>src/assets/images/heroes/</code><br />896×1200 (≈3:4) · 64 KB · WebP<br />Used by: <code>AboutPage.tsx</code> (&lt;1024px)</div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="services-desktop.webp — 1376×768, 124 KB — Services Hero Desktop"><img src="assets/images/services-desktop.webp" alt="services-desktop.webp" loading="lazy" /></div>
+              <div class="asset-meta"><strong>services-desktop.webp</strong><code>src/assets/images/heroes/</code><br />1376×768 (≈1.79:1) · 124 KB · WebP<br />Used by: <code>ServicesPage.tsx</code> (&gt;=1024px)</div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="services-mobile.webp — 896×1200, 100 KB — Services Hero Mobile/Tablet"><img src="assets/images/services-mobile.webp" alt="services-mobile.webp" loading="lazy" /></div>
+              <div class="asset-meta"><strong>services-mobile.webp</strong><code>src/assets/images/heroes/</code><br />896×1200 (≈3:4) · 100 KB · WebP<br />Used by: <code>ServicesPage.tsx</code> (&lt;1024px)</div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="packages-desktop.webp — 1376×768, 37 KB — Packages Hero Desktop"><img src="assets/images/packages-desktop.webp" alt="packages-desktop.webp" loading="lazy" /></div>
+              <div class="asset-meta"><strong>packages-desktop.webp</strong><code>src/assets/images/heroes/</code><br />1376×768 (≈1.79:1) · 37 KB · WebP<br />Used by: <code>PackagesPage.tsx</code> (&gt;=1024px)</div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="packages-mobile.webp — 896×1200, 50 KB — Packages Hero Mobile/Tablet"><img src="assets/images/packages-mobile.webp" alt="packages-mobile.webp" loading="lazy" /></div>
+              <div class="asset-meta"><strong>packages-mobile.webp</strong><code>src/assets/images/heroes/</code><br />896×1200 (≈3:4) · 50 KB · WebP<br />Used by: <code>PackagesPage.tsx</code> (&lt;1024px)</div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="contact-desktop.webp — 1376×768, 57 KB — Contact Hero Desktop"><img src="assets/images/contact-desktop.webp" alt="contact-desktop.webp" loading="lazy" /></div>
+              <div class="asset-meta"><strong>contact-desktop.webp</strong><code>src/assets/images/heroes/</code><br />1376×768 (≈1.79:1) · 57 KB · WebP<br />Used by: <code>ContactPage.tsx</code> (&gt;=1024px)</div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="contact-mobile.webp — 896×1200, 64 KB — Contact Hero Mobile/Tablet"><img src="assets/images/contact-mobile.webp" alt="contact-mobile.webp" loading="lazy" /></div>
+              <div class="asset-meta"><strong>contact-mobile.webp</strong><code>src/assets/images/heroes/</code><br />896×1200 (≈3:4) · 64 KB · WebP<br />Used by: <code>ContactPage.tsx</code> (&lt;1024px)</div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="about-sage-studio.webp — 1200×896, 76 KB — Home About Preview"><img src="assets/images/about-sage-studio.webp" alt="about-sage-studio.webp" loading="lazy" /></div>
+              <div class="asset-meta"><strong>about-sage-studio.webp</strong><code>src/assets/images/sections/</code><br />1200×896 (≈4:3) · 76 KB · WebP<br />Used by: <code>HomePage.tsx</code> About preview</div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="promise-sage-stilllife.webp — 1264×848, 116 KB — Promise Band Still Life"><img src="assets/images/promise-sage-stilllife.webp" alt="promise-sage-stilllife.webp" loading="lazy" /></div>
+              <div class="asset-meta"><strong>promise-sage-stilllife.webp</strong><code>src/assets/images/sections/</code><br />1264×848 (≈3:2) · 116 KB · WebP<br />Used by: <code>PromiseSection.tsx</code></div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb" data-lightbox data-caption="image_1252913f.png — 1280×853, 1.1 MB — Founder Portrait (About Page)"><img src="assets/images/image_1252913f.png" alt="image_1252913f.png" loading="lazy" /></div>
+              <div class="asset-meta"><strong>image_1252913f.png</strong><code>public/assets/aistudio/</code><br />1280×853 (3:2) · 1.1 MB · PNG<br />Used by: <code>AboutSection.tsx</code> line 43</div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb contain" data-lightbox data-caption="image_abf65c55.png — 1024×1024, 111 KB — Registered Logo (Light Background)"><img src="assets/images/image_abf65c55.png" alt="image_abf65c55.png" loading="lazy" /></div>
+              <div class="asset-meta"><strong>image_abf65c55.png</strong><code>public/assets/aistudio/</code><br />1024×1024 (1:1) · 111 KB · PNG<br />Config: <code>SITE_CONFIG.assets.logoLightBg</code></div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb contain dark-bg" data-lightbox data-caption="image_3c96c4cd.png — 1024×1024, 123 KB — Registered Logo (Dark Background)"><img src="assets/images/image_3c96c4cd.png" alt="image_3c96c4cd.png" loading="lazy" /></div>
+              <div class="asset-meta"><strong>image_3c96c4cd.png</strong><code>public/assets/aistudio/</code><br />1024×1024 (1:1) · 123 KB · PNG<br />Config: <code>SITE_CONFIG.assets.logoDarkBg</code></div>
+            </div>
+            <div class="asset-card">
+              <div class="asset-thumb contain" data-lightbox data-caption="favicon.svg — 636 bytes — Vector Browser Favicon"><img src="assets/images/favicon.svg" alt="favicon.svg" loading="lazy" /></div>
+              <div class="asset-meta"><strong>favicon.svg</strong><code>public/favicon.svg</code><br />Vector SVG · 636 bytes<br />Used by: <code>index.html</code> icon link</div>
+            </div>
+          </div>
+
+          <h3>Safe Image Replacement Rule</h3>
+          <p>
+            Overwrite the exact WebP filename in <code>src/assets/images/heroes/</code> or <code>src/assets/images/sections/</code>
+            using matching aspect ratios (<code>~16:9</code> / <code>1376×768</code> for desktop Heroes; <code>~3:4</code> / <code>896×1200</code> for mobile Heroes).
+            Keep subjects positioned on the <strong>right half</strong> of desktop Hero images so the left cream fade never obscures the focal subject.
+            For fastest loading, consider converting the <code>1.1 MB</code> founder portrait PNG into an optimized WebP when updating it next.
+          </p>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 5: JAVASCRIPT, LOGIC & BACKEND DOCUMENTATION             -->
+        <!-- ================================================================ -->
+        <section id="functionality" class="doc-section">
+          <p class="section-eyebrow">Section 05 · Client Logic</p>
+          <h2>JavaScript &amp; Interactive Application Logic</h2>
+          <p class="section-lead">
+            The frontend runs with zero routing/state libraries — just React 19 hooks, a custom History API router,
+            eager route/image prefetching, and accessible DOM behavior.
+          </p>
+
+          <div class="card-grid">
+            <div class="info-card">
+              <h4>Custom History API Router (<code>src/lib/router.tsx</code>)</h4>
+              <p>Tracks <code>/</code>, <code>/about</code>, <code>/services</code>, <code>/packages</code>, and <code>/contact</code> using <code>pushState</code>/<code>replaceState</code>, <code>popstate</code>, and React <code>startTransition</code>. Carries typed <code>RouteState</code> (<code>preselectedSubjectIndex</code>, <code>focusForm</code>, <code>token</code>) without polluting URLs.</p>
+            </div>
+            <div class="info-card">
+              <h4>Instant Prefetching (<code>src/lib/prefetch.ts</code>)</h4>
+              <p>Warms all lazy page JS chunks and breakpoint-matched Hero WebP images (<code>max-width: 1023px</code>) both on idle (<code>requestIdleCallback</code>, timeout 350ms) and on <code>AppLink</code> hover/focus/touch. Respects <code>navigator.connection.saveData</code>.</p>
+            </div>
+            <div class="info-card">
+              <h4>NL / EN Switcher &amp; SEO Sync (<code>src/App.tsx</code>)</h4>
+              <p>Defaults to Dutch (<code>'nl'</code>), persists user choice in <code>localStorage['huis_van_cijfers_lang']</code>, updates <code>document.documentElement.lang</code>, and dynamically rewrites <code>&lt;title&gt;</code>, <code>meta[name="description"]</code>, <code>og:*</code>, and canonical URL per route.</p>
+            </div>
+            <div class="info-card">
+              <h4>Interactive UI Controls</h4>
+              <p>Header adapts at <code>scrollY &gt; 28</code> via <code>requestAnimationFrame</code>; PrivacyModal traps focus &amp; locks body scroll; Services uses an expandable mobile accordion while Packages and Comparison use interactive 3-tab switchers; <code>ScrollProgressButton</code> observes <code>#contact-form</code> visibility via <code>IntersectionObserver</code> and animates vertically (<code>y: 18, scale: 0.92</code>) without expanding mobile scroll width.</p>
+            </div>
+          </div>
+
+          <div class="callout warn">
+            <strong>What Is Intentionally NOT Implemented:</strong> There is <strong>no database</strong>, <strong>no user authentication / admin panel</strong>,
+            <strong>no CMS</strong>, <strong>no shopping cart or payment gateway</strong>, <strong>no analytics/cookie banner</strong>,
+            and <strong>no AI chatbot or LLM calls</strong>. Every form submission is processed directly in memory and forwarded to Resend.
+          </div>
+        </section>
+
+        <section id="api-backend" class="doc-section">
+          <p class="section-eyebrow">Section 05 · Server &amp; Security</p>
+          <h2>API Endpoints, Anti-Bot Captcha &amp; Email Backend</h2>
+          <p class="section-lead">
+            Email delivery is strictly server-side using the Resend REST API inside <code>server/contactService.ts</code>,
+            shared between Express (<code>server.ts</code>) and the Vercel adapter (<code>api/contact.ts</code>).
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Method &amp; Route</th><th>Handler File</th><th>Purpose</th><th>Response Codes</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>GET /api/contact/challenge</code></td><td><code>server.ts</code> → <code>createCaptchaChallenge()</code></td><td>Returns <code>{ a, b, token }</code> where <code>token</code> is <code>base64url(payload).HMAC-SHA256</code> valid for 15 min.</td><td><code>200</code></td></tr>
+                <tr><td><code>POST /api/contact</code></td><td><code>server.ts</code> / <code>api/contact.ts</code> → <code>processContactSubmission()</code></td><td>Validates honeypot, IP rate limit, required fields, HMAC captcha, then posts HTML + text email to Resend.</td><td><code>200 SENT</code>, <code>400 VALIDATION_ERROR</code>, <code>400 SPAM_DETECTED</code>, <code>405</code>, <code>429 RATE_LIMITED</code>, <code>502 SEND_FAILED</code>, <code>503 EMAIL_NOT_CONFIGURED</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Required Server-Only Environment Variables (<code>.env.example</code>)</h3>
+          <div class="code-block">
+            <div class="code-header"><span>.env.example — Server-Side Configuration (Never prefix with VITE_)</span><span class="lang">ENV</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code data-lang="env">RESEND_API_KEY="re_..."
+CONTACT_TO_EMAIL="info@huisvancijfers.nl"
+CONTACT_FROM_EMAIL="Huis van Cijfers &lt;contact@yourdomain.com&gt;"
+# Optional: comma-separated CORS allowlist used by api/contact.ts
+ALLOWED_ORIGINS="https://huisvancijfers.nl,https://www.huisvancijfers.nl"
+# Optional: fixed HMAC secret for multi-instance serverless consistency
+CONTACT_CHALLENGE_SECRET="replace-with-32-byte-random-hex"</code></pre>
+          </div>
+          <ul>
+            <li><strong>Rate limiting:</strong> Per-IP sliding window in memory (<code>5</code> requests per <code>10 minutes</code>, opportunistic cleanup past <code>500</code> buckets).</li>
+            <li><strong>Constant-time signature check:</strong> Uses <code>crypto.timingSafeEqual()</code> to prevent timing side-channel leaks.</li>
+            <li><strong>CRLF &amp; XSS protection:</strong> Strips <code>[\r\n\0]</code> from headers/subject and HTML-escapes every interpolated field in the email template.</li>
+          </ul>
+        </section>
+
+        <section id="motion-system" class="doc-section">
+          <p class="section-eyebrow">Section 05 · Choreography</p>
+          <h2>Motion Primitives (<code>src/components/motion/</code>)</h2>
+          <p class="section-lead">
+            All 8 reusable animation primitives use <code>motion/react</code> with shared architectural easing tokens so motion feels calm and cohesive.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>File</th><th>Exports</th><th>Behavior</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>tokens.ts</code></td><td><code>ARCHITECTURAL_EASE</code>, <code>CURTAIN_EASE</code>, <code>INK_EASE</code>, <code>LEDGER_SPRING</code>, <code>MAGNETIC_SPRING</code>, <code>VIEWPORT_ONCE</code></td><td>Shared cubic-beziers (<code>[0.22, 1, 0.36, 1]</code>, etc.), springs, and <code>once: true, amount: 0.16</code> viewport trigger.</td></tr>
+                <tr><td><code>CurtainImage.tsx</code></td><td><code>CurtainImage</code></td><td>Smooth clip-path reveal + scale settle + optional scroll parallax + BrandMark image-error fallback.</td></tr>
+                <tr><td><code>DraftedRule.tsx</code></td><td><code>DraftedRule</code></td><td>GPU-composited horizontal hairline rule drawing <code>scaleX: 0 → 1</code>.</td></tr>
+                <tr><td><code>KineticLabel.tsx</code></td><td><code>KineticLabel</code></td><td>Dual-layer vertical slot-roll text animation on hover (Home Hero CTA).</td></tr>
+                <tr><td><code>MagneticButton.tsx</code></td><td><code>MagneticButton</code></td><td>Subtle desktop cursor-pull wrapper (disabled on touch devices &amp; reduced motion).</td></tr>
+                <tr><td><code>MaskedText.tsx</code></td><td><code>MaskedText</code></td><td>Overflow-masked upward line entrance for editorial display headings.</td></tr>
+                <tr><td><code>ScrollProgressButton.tsx</code></td><td><code>ScrollProgressButton</code></td><td>Fixed bottom-right mail button with circular SVG scroll-progress ring and vertical/scale entrance (prevents mobile horizontal overflow); auto-hides near top or when <code>#contact-form</code> is visible.</td></tr>
+                <tr><td><code>SpotlightCard.tsx</code></td><td><code>SpotlightCard</code></td><td>Soft radial daylight glow tracking mouse pointer on Services advisory cards (fine-pointer desktops only).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+
+        <!-- ================================================================ -->
+        <!-- SECTION 6: TUTORIALS, RESPONSIVE, MAINTENANCE & AUDIT NOTES      -->
+        <!-- ================================================================ -->
+        <section id="tutorials" class="doc-section">
+          <p class="section-eyebrow">Section 06 · Practical Handbook</p>
+          <h2>How to Edit the Website — 16 Step-by-Step Tutorials</h2>
+          <p class="section-lead">
+            Exact file locations, before/after examples, and expected results for every common update a future developer will need to perform.
+          </p>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">01</span><h3>Change the Hero Heading</h3></div><span class="tag tag-data">Translations</span></div>
+            <p><strong>Files:</strong> <code>src/translations/nl.ts</code> and <code>src/translations/en.ts</code> (under <code>hero</code> for Home, or <code>pageHeaders.&lt;page&gt;.title</code> for inner pages).</p>
+            <div class="diff-grid">
+              <div class="diff-col"><span class="diff-label before">Before</span><div class="code-block"><pre><code data-lang="ts">headlineLine1: 'Clear Numbers.',
+headlineLine2: 'Peace of Mind.',
+headlineAccent: 'Space to Grow.',</code></pre></div></div>
+              <div class="diff-col"><span class="diff-label after">After</span><div class="code-block"><pre><code data-lang="ts">headlineLine1: 'Calm Accounting.',
+headlineLine2: 'Clear Decisions.',
+headlineAccent: 'Built to Grow.',</code></pre></div></div>
+            </div>
+            <p><strong>Result:</strong> Both the bold serif headline and italic olive accent line update immediately on desktop and mobile while keeping typography scaling intact.</p>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">02</span><h3>Change the Hero Description</h3></div><span class="tag tag-data">Translations</span></div>
+            <p><strong>Files:</strong> <code>src/translations/nl.ts</code> and <code>src/translations/en.ts</code> — edit <code>hero.description</code> (or <code>pageHeaders.&lt;page&gt;.description</code>). Keep copy concise (~18–26 words) so the mobile <code>100svh</code> Hero never compresses the photograph excessively.</p>
+            <div class="diff-grid">
+              <div class="diff-col"><span class="diff-label before">Before</span><div class="code-block"><pre><code data-lang="ts">description: 'Calm, dependable financial administration for entrepreneurs who want overview and room to grow.',</code></pre></div></div>
+              <div class="diff-col"><span class="diff-label after">After</span><div class="code-block"><pre><code data-lang="ts">description: 'Personal bookkeeping and quarterly tax care for Dutch entrepreneurs who value clarity.',</code></pre></div></div>
+            </div>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">03</span><h3>Change a Hero Background Image</h3></div><span class="tag tag-config">Assets</span></div>
+            <p><strong>Files:</strong> Overwrite the WebP file inside <code>src/assets/images/heroes/</code> (e.g., <code>home-desktop.webp</code> at <code>1376×768</code> and <code>home-mobile.webp</code> at <code>896×1200</code>), <em>or</em> update the ES import inside <code>src/config/site.ts</code> lines 5–14.</p>
+            <div class="code-block"><div class="code-header"><span>src/config/site.ts — Swap Hero Asset Import</span><span class="lang">TS</span><button class="copy-btn" type="button">Copy</button></div><pre><code data-lang="ts">import heroWorkspaceUrl from '../assets/images/heroes/home-desktop-v2.webp';
+import heroWorkspaceSmUrl from '../assets/images/heroes/home-mobile-v2.webp';</code></pre></div>
+            <p><strong>Important:</strong> If renaming the Home Hero files, also update the two <code>&lt;link rel="preload"&gt;</code> URLs in <code>index.html</code>.</p>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">04</span><h3>Adjust the Desktop Hero Fade Gradient</h3></div><span class="tag tag-core">CSS</span></div>
+            <p><strong>File:</strong> <code>src/index.css</code> lines 405–467 (<code>.hero-editorial-fade</code> for light Heroes and <code>.hero-editorial-fade-dark</code> for Contact). Lower percentages expose more photograph on the right; higher opacity on the left increases text contrast.</p>
+            <div class="diff-grid">
+              <div class="diff-col"><span class="diff-label before">Before (fade ends at 78%)</span><div class="code-block"><pre><code data-lang="css">rgba(243, 241, 235, 0.94) 0%,
+rgba(243, 241, 235, 0.52) 45%,
+rgba(243, 241, 235, 0) 78%</code></pre></div></div>
+              <div class="diff-col"><span class="diff-label after">After (sharper center-right reveal)</span><div class="code-block"><pre><code data-lang="css">rgba(243, 241, 235, 0.95) 0%,
+rgba(243, 241, 235, 0.44) 40%,
+rgba(243, 241, 235, 0) 68%</code></pre></div></div>
+            </div>
+            <p><strong>Mobile note:</strong> The mobile SVG wave is separate (<code>.mobile-hero-wave</code> at line 390) and only runs below <code>768px</code>.</p>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">05</span><h3>Change Hero CTA Button Text &amp; Links</h3></div><span class="tag tag-ui">Component</span></div>
+            <p><strong>Text:</strong> Edit <code>hero.primaryCta</code> / <code>hero.secondaryCta</code> in <code>src/translations/{nl,en}.ts</code>. <strong>Destination routes:</strong> Edit <code>to="/services"</code> (line 171) and <code>to="/contact"</code> (line 184) inside <code>src/sections/HeroSection.tsx</code>.</p>
+            <div class="diff-grid">
+              <div class="diff-col"><span class="diff-label before">Before</span><div class="code-block"><pre><code data-lang="tsx">&lt;AppLink to="/services" className="group btn-ink-sweep ..."&gt;
+  &lt;KineticLabel&gt;{copy.primaryCta}&lt;/KineticLabel&gt;
+&lt;/AppLink&gt;</code></pre></div></div>
+              <div class="diff-col"><span class="diff-label after">After</span><div class="code-block"><pre><code data-lang="tsx">&lt;AppLink to="/packages" className="group btn-ink-sweep ..."&gt;
+  &lt;KineticLabel&gt;{copy.primaryCta}&lt;/KineticLabel&gt;
+&lt;/AppLink&gt;</code></pre></div></div>
+            </div>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">06</span><h3>Edit the Slim Bottom Information Bar</h3></div><span class="tag tag-ui">Component</span></div>
+            <p><strong>Home Hero:</strong> Edit <code>hero.audienceNote</code> and <code>hero.tagline</code> in <code>src/translations/{nl,en}.ts</code>; tweak bar height/glass opacity on line 207 of <code>src/sections/HeroSection.tsx</code> (<code>lg:h-[38px] lg:bg-[#F7F5F0]/[0.58]</code>).<br /><strong>Inner Pages:</strong> Line 245 of <code>src/components/PageHeader.tsx</code> renders the tagline and scroll button.</p>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">07</span><h3>Edit the About Section (Story, Milestones &amp; Portrait)</h3></div><span class="tag tag-data">Content</span></div>
+            <p><strong>Copy &amp; Milestones:</strong> Edit <code>about.title</code>, <code>about.roleLabel</code>, <code>about.milestones</code>, and <code>about.paragraphs</code> in <code>src/translations/{nl,en}.ts</code>.<br /><strong>Portrait Photo:</strong> Replace <code>public/assets/aistudio/image_1252913f.png</code> or update <code>src=</code> on line 43 of <code>src/sections/AboutSection.tsx</code> (<code>object-[50%_20%]</code> keeps the face framed at the top).</p>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">08</span><h3>Add or Remove a Service</h3></div><span class="tag tag-data">Data</span></div>
+            <p><strong>File:</strong> <code>src/config/services.ts</code>. Add or remove entries inside <code>CORE_SERVICE_CATEGORIES</code> (4 items) or <code>EXTRA_SERVICES</code> (6 items). Every icon must match the TypeScript union in <code>src/types/index.ts</code> and switch cases in <code>ServicesPage.tsx</code> / <code>ServicesSection.tsx</code>.</p>
+            <div class="code-block"><div class="code-header"><span>src/config/services.ts — Append an Extra Service Item</span><span class="lang">TS</span><button class="copy-btn" type="button">Copy</button></div><pre><code data-lang="ts">{
+  id: 'cashflow-forecasting',
+  number: '07',
+  icon: 'chart',
+  title: { nl: 'Liquiditeitsprognoses', en: 'Cash Flow Forecasting' },
+  description: {
+    nl: 'Inzicht in verwachte inkomsten en uitgaven per kwartaal.',
+    en: 'Clear visibility into expected quarterly inflows and outflows.',
+  },
+}</code></pre></div>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">09</span><h3>Modify Packages (Basis, Compleet, Premium)</h3></div><span class="tag tag-data">Data</span></div>
+            <p><strong>File:</strong> <code>PACKAGES</code> array in <code>src/config/services.ts</code> (lines 215–388). Edit <code>badge</code>, <code>description</code>, <code>features.nl</code> / <code>features.en</code>, or toggle <code>featured: true</code> to highlight a different tier in Deep Forest Green. Also update <code>packageCompare</code> rows in <code>src/translations/{nl,en}.ts</code> if adding/removing a capability.</p>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">10</span><h3>Update Phone, Email, City or LinkedIn</h3></div><span class="tag tag-config">Single Source</span></div>
+            <p><strong>File:</strong> <code>src/config/site.ts</code> lines 31–46. Updating here automatically propagates to Header mobile drawer, Footer, Contact section, and PrivacyModal.</p>
+            <div class="diff-grid">
+              <div class="diff-col"><span class="diff-label before">Before</span><div class="code-block"><pre><code data-lang="ts">email: 'info@huisvancijfers.nl',
+phone: '+31 6 45968633',
+phoneHref: 'tel:+31645968633',</code></pre></div></div>
+              <div class="diff-col"><span class="diff-label after">After</span><div class="code-block"><pre><code data-lang="ts">email: 'contact@huisvancijfers.nl',
+phone: '+31 6 00000000',
+phoneHref: 'tel:+31600000000',</code></pre></div></div>
+            </div>
+            <p><strong>SEO sync:</strong> Also mirror the new phone/email inside the JSON-LD block in <code>index.html</code>.</p>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">11</span><h3>Replace Any Section Image</h3></div><span class="tag tag-config">Assets</span></div>
+            <p>Replace <code>src/assets/images/sections/about-sage-studio.webp</code> (Home About preview, <code>1200×896</code>) or <code>promise-sage-stilllife.webp</code> (Promise band, <code>1264×848</code>) with a matching-ratio WebP file. Vite hashes and bundles the updated image automatically on next <code>npm run build</code>.</p>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">12</span><h3>Change Global Brand Colors</h3></div><span class="tag tag-core">CSS</span></div>
+            <p><strong>File:</strong> <code>src/index.css</code> lines 17–49 (<code>@theme</code> and <code>:root</code>). Note that many JSX components also apply literal Tailwind arbitrary hex classes such as <code>bg-[#253B32]</code>, <code>text-[#173D30]</code>, and <code>bg-[#EAEDE5]</code> — perform a careful find-and-replace across <code>src/</code> if rebranding the palette globally, and update RGB stops inside <code>.hero-editorial-fade</code>.</p>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">13</span><h3>Change Website Fonts</h3></div><span class="tag tag-core">Typography</span></div>
+            <ol>
+              <li>Replace the Google Fonts <code>&lt;link href="..."&gt;</code> URL in <code>index.html</code>.</li>
+              <li>Update <code>--font-serif</code> and <code>--font-sans</code> inside <code>@theme</code> in <code>src/index.css</code> (lines 29–30).</li>
+              <li>Run <code>npm run build</code> and inspect Hero headlines, nav spacing, and buttons for kerning/wrapping shifts.</li>
+            </ol>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">14</span><h3>Adjust Desktop Layouts</h3></div><span class="tag tag-ui">Layout</span></div>
+            <p>Desktop-only layout classes are prefixed with <code>lg:</code> (<code>&gt;= 1024px</code>), <code>xl:</code> (<code>&gt;= 1280px</code>), or inside <code>@media (min-width: 1024px / 1440px)</code> in <code>src/index.css</code>. For example, Hero text width is controlled by <code>lg:max-w-[500px] xl:max-w-[540px]</code> in <code>HeroSection.tsx</code> line 129 and <code>PageHeader.tsx</code> line 183.</p>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">15</span><h3>Adjust Mobile Layouts</h3></div><span class="tag tag-ui">Mobile</span></div>
+            <p>Unprefixed Tailwind classes apply to mobile first (<code>&lt; 640px</code>), then <code>sm:</code> (<code>&gt;= 640px</code>) and <code>md:</code> (<code>&gt;= 768px</code>). To adjust mobile Hero framing, tweak <code>object-[50%_54%]</code> on <code>HeroSection.tsx</code> line 92 or pass <code>mobileImagePosition</code> into <code>&lt;PageHeader /&gt;</code>. Keep bottom padding tight so the <code>100svh</code> Hero fits cleanly on <code>390×844</code> and <code>375×667</code> screens.</p>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-head"><div class="tutorial-title-wrap"><span class="tutorial-num">16</span><h3>Add a Brand-New Website Section or Page</h3></div><span class="tag tag-core">Architecture</span></div>
+            <ol>
+              <li>Create a component in <code>src/sections/MyNewSection.tsx</code> receiving typed <code>copy</code> props.</li>
+              <li>Add matching Dutch &amp; English copy blocks to <code>src/translations/nl.ts</code> and <code>src/translations/en.ts</code>.</li>
+              <li>Import and render it inside the target page (e.g., <code>src/pages/HomePage.tsx</code>).</li>
+              <li><em>If creating a new route:</em> add it to <code>AppRoute</code> + <code>VALID_ROUTES</code> (<code>src/lib/router.tsx</code>), lazy-load + switch case + SEO key (<code>src/App.tsx</code>), prefetcher (<code>src/lib/prefetch.ts</code>), Header/Footer nav arrays, and <code>public/sitemap.xml</code>.</li>
+            </ol>
+          </article>
+        </section>
+
+        <section id="responsive" class="doc-section">
+          <p class="section-eyebrow">Section 06 · Multi-Device Verification</p>
+          <h2>Responsive Design Documentation</h2>
+          <p class="section-lead">
+            The layout uses Tailwind v4 mobile-first breakpoints paired with <code>100svh</code> viewport locking and distinct image art direction
+            at <code>1023px / 1024px</code>.
+          </p>
+
+          <div class="shot-grid three">
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Desktop (1440×900): Full-bleed horizontal Hero fade, floating glass Header, 38px bottom info strip.">
+                <img src="assets/screenshots/home-hero-desktop.png" alt="Responsive Desktop 1440x900" loading="lazy" />
+              </button>
+              <figcaption><span>Desktop (<code>1440×900</code>)</span><span class="shot-cap-tag">lg / xl</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Tablet (768×1024): Vertical flex layout using portrait WebP and softer cream feather gradient (no heavy SVG wave).">
+                <img src="assets/screenshots/home-hero-tablet.png" alt="Responsive Tablet 768x1024" loading="lazy" />
+              </button>
+              <figcaption><span>Tablet (<code>768×1024</code>)</span><span class="shot-cap-tag">md</span></figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" data-lightbox data-caption="Mobile (390×844): Edge-to-edge portrait photography behind transparent Header chips + 6-layer forest-to-cream SVG wave.">
+                <img src="assets/screenshots/home-hero-mobile.png" alt="Responsive Mobile 390x844" loading="lazy" />
+              </button>
+              <figcaption><span>Mobile (<code>390×844</code>)</span><span class="shot-cap-tag">&lt; 768px</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Breakpoint Range</th><th>Hero Image</th><th>Hero Overlay</th><th>Header Layout</th><th>Key Grids</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Mobile</strong> (<code>&lt; 768px</code>)</td><td>Portrait WebP (<code>896×1200</code>)</td><td><code>.mobile-hero-wave</code> (6-layer SVG)</td><td>Transparent bar + frosted logo &amp; menu chips</td><td>1-col stacks, Packages 3-tab switcher, zero-scroll grouped comparison ledger, full-width stacked CTAs, vertical About timeline</td></tr>
+                <tr><td><strong>Tablet</strong> (<code>768px–1023px</code>)</td><td>Portrait WebP (<code>896×1200</code>)</td><td>Soft Tailwind cream bottom feather</td><td>Transparent chips → full bar on scroll</td><td>2-col Services/Footer grids, Packages 3-tab switcher, framed <code>table-fixed</code> comparison matrix, vertical About timeline</td></tr>
+                <tr><td><strong>Laptop</strong> (<code>1024px–1439px</code>)</td><td>Landscape WebP (<code>1376×768</code>)</td><td><code>.hero-editorial-fade</code> (ends 78% / 80% dark)</td><td>Floating frosted bar with inline nav</td><td>3-col Packages, 3-col Extra Services, framed comparison matrix with CTAs, sticky About ledger</td></tr>
+                <tr><td><strong>Desktop</strong> (<code>&gt;= 1440px</code>)</td><td>Landscape WebP (<code>1376×768</code>)</td><td>Tighter fade (ends 73% / 76% dark)</td><td>Same floating bar inside <code>max-w-[1480px]</code></td><td>Wider right-side photography breathing room</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Mobile horizontal-overflow &amp; safe-area guards:</strong> <code>index.html</code> enables <code>viewport-fit=cover</code> for notched phones; <code>src/index.css</code> locks <code>html</code>, <code>body</code>, and <code>#root</code> to <code>width: 100%; max-width: 100%;</code> with <code>@media (max-width: 1023px) { overflow-x: hidden; }</code> (preserving desktop <code>lg:sticky</code>); <code>src/App.tsx</code> enforces <code>overflow-x-clip</code> and <code>min-w-0</code> on <code>&lt;main&gt;</code>; and <code>@media (max-height: 460px)</code> switches <code>.hero-viewport</code> to <code>height: auto; min-height: 100svh;</code> so rotated small phones never clip copy.</p>
+        </section>
+
+        <section id="maintenance" class="doc-section">
+          <p class="section-eyebrow">Section 06 · Operations</p>
+          <h2>Project Maintenance &amp; Developer Handover</h2>
+
+          <h3>Available <code>npm</code> Scripts (from <code>package.json</code>)</h3>
+          <div class="code-block">
+            <div class="code-header"><span>Local Development, Type-Checking &amp; Production Build</span><span class="lang">BASH</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code data-lang="bash">npm install          # Install dependencies
+npm run dev          # Start Express + Vite dev middleware on http://localhost:3000
+npm run lint         # Run TypeScript check (tsc --noEmit) across entire codebase
+npm run build        # Build production frontend bundle to dist/ + copy src/assets/
+npm run preview      # Preview static dist/ build locally (no /api endpoints)
+npm run clean        # Remove dist/ and server.js</code></pre>
+          </div>
+
+          <h3>Recommended Deployment Modes</h3>
+          <ul>
+            <li><strong>Full-Stack Node Host (Render, Railway, Fly.io, VPS):</strong> Build with <code>npm run build</code> and start Express with <code>npx tsx server.ts</code> (see <a href="#audit-notes">Audit Note #3</a> regarding <code>package.json</code> <code>start</code> script). Both <code>GET /api/contact/challenge</code> and <code>POST /api/contact</code> work natively alongside SPA fallback routing.</li>
+            <li><strong>Vercel Static + Serverless:</strong> <code>vercel.json</code> rewrites <code>/api/(.*)</code> to functions and everything else to <code>/index.html</code>. Add a serverless <code>api/contact/challenge.ts</code> file before deploying purely on Vercel (see <a href="#audit-notes">Audit Note #2</a>).</li>
+            <li><strong>Netlify / Cloudflare Pages:</strong> <code>public/_redirects</code> handles SPA fallback, but you must host the contact API separately or swap the endpoint in <code>src/config/site.ts</code>.</li>
+          </ul>
+
+          <h3>Common Errors &amp; Quick Fixes</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Symptom / Error</th><th>Likely Cause</th><th>Fix</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Contact form returns <code>503 EMAIL_NOT_CONFIGURED</code></td><td>Missing Resend environment variables on server</td><td>Set <code>RESEND_API_KEY</code>, <code>CONTACT_TO_EMAIL</code>, and <code>CONTACT_FROM_EMAIL</code> server-side and restart.</td></tr>
+                <tr><td><code>tsc --noEmit</code> fails on <code>src/translations/</code></td><td>A key was added to <code>nl.ts</code> but not <code>en.ts</code></td><td>Mirror the exact key structure in both translation files.</td></tr>
+                <tr><td>Hero image flickers or 404s on preload</td><td>Home Hero filename renamed without syncing <code>index.html</code></td><td>Update both <code>&lt;link rel="preload"&gt;</code> tags in <code>index.html</code> to match <code>src/config/site.ts</code>.</td></tr>
+                <tr><td>Blank screen on hard reload of <code>/packages</code></td><td>Static host lacks SPA rewrite fallback</td><td>Enable <code>public/_redirects</code> (Netlify) or <code>vercel.json</code> rewrites (Vercel), or serve via <code>server.ts</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="audit-notes" class="doc-section">
+          <p class="section-eyebrow">Section 06 · Honest Engineering Review</p>
+          <h2>Codebase Audit Notes (Verified Observations)</h2>
+          <p class="section-lead">
+            During inspection of the live repository (without modifying any original website file), seven concrete engineering items were observed
+            for the next developer to keep in mind:
+          </p>
+
+          <div class="callout danger">
+            <strong>1. Focus ID mismatch in <code>ScrollProgressButton.tsx</code>:</strong> Line 67 attempts
+            <code>document.getElementById('contact-full-name')?.focus()</code> (kebab-case), whereas <code>src/sections/ContactSection.tsx</code>
+            line 657 sets <code>id="contact-fullName"</code> (camelCase). Clicking the floating button on <code>/contact</code> scrolls cleanly but does not auto-focus the input until those IDs match.
+          </div>
+
+          <div class="callout warn">
+            <strong>2. Missing Vercel challenge handler (<code>api/contact/challenge.ts</code>):</strong> <code>api/contact.ts</code> adapts
+            <code>POST /api/contact</code> for Vercel serverless, but there is no matching <code>api/contact/challenge.ts</code> route yet.
+            On pure Vercel without Express, <code>fetchCaptchaChallenge()</code> falls back client-side with an empty <code>token: ''</code>, which <code>verifyCaptchaChallenge()</code> rightly rejects on submit.
+          </div>
+
+          <div class="callout warn">
+            <strong>3. <code>package.json</code> <code>"start": "node server.ts"</code>:</strong> <code>server.ts</code> imports <code>'./server/contactService.js'</code>
+            (ESM extension for TS). Because <code>tsconfig.json</code> has <code>"noEmit": true</code>, running plain <code>node server.ts</code> without <code>tsx</code> or a server build step may fail depending on the Node version. Recommended: run with <code>tsx server.ts</code> or compile server TS to JS during CI/build.
+          </div>
+
+          <div class="callout info">
+            <strong>4. Direct portrait path in <code>AboutSection.tsx</code>:</strong> Line 43 hardcodes <code>src="/assets/aistudio/image_1252913f.png"</code> (<code>1.1 MB</code> PNG)
+            instead of referencing <code>SITE_CONFIG.assets</code>. Converting to WebP and moving into <code>src/assets/images/sections/</code> would improve LCP/weight and centralize asset management.
+          </div>
+
+          <div class="callout info">
+            <strong>5. Historical unused uploads &amp; PNG logos:</strong> <code>public/assets/aistudio/</code> retains older unreferenced images. Only 3 PNGs are referenced by code (the About portrait plus <code>logoLightBg</code> / <code>logoDarkBg</code> in <code>SITE_CONFIG.assets</code>, while UI renders vector <code>&lt;BrandMark /&gt;</code>).
+          </div>
+
+          <div class="callout info">
+            <strong>6. Intentionally empty config modules:</strong> <code>src/config/reviews.ts</code> and <code>src/config/partners.ts</code> export empty arrays (<code>SHOW_PARTNERS_SECTION = false</code>) and are not currently rendered by any page component.
+          </div>
+
+          <div class="callout info">
+            <strong>7. Unused template package:</strong> <code>@google/genai</code> (<code>^2.4.0</code>) is listed in <code>package.json</code> and <code>GEMINI_API_KEY</code> appears in <code>.env.example</code>, but zero AI/Gemini API calls exist in the website source code.
+          </div>
+          <div class="callout info">
+            <strong>8. Recent Responsive &amp; Packages Upgrade (Synced):</strong> <code>PackagesSection.tsx</code> replaced the old mobile accordion with a unified <code>Basis | Compleet | Premium</code> tab switcher; <code>PackagesPage.tsx</code> replaced the old <code>min-w-[580px]</code> swipe table with a grouped zero-scroll mobile tier ledger and framed <code>md+</code> matrix with tier CTAs; <code>ServicesPage.tsx</code>, <code>AboutPage.tsx</code>, <code>HomePage.tsx</code>, <code>PromiseSection.tsx</code>, and <code>ContactSection.tsx</code> received mobile wrapping/CTA stacking fixes; and <code>index.html</code>, <code>src/index.css</code>, <code>src/App.tsx</code>, and <code>ScrollProgressButton.tsx</code> were hardened against mobile WebView horizontal overflow.
+          </div>
+        </section>
+
+        <footer class="doc-footer">
+          <span><strong>Huis van Cijfers</strong> — Official Standalone Project Documentation</span>
+          <span>Synced with latest repository source code · Re-deploy latest build to Vercel to reflect updates</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Full-size Screenshot & Asset Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="Preview" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/scripts/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>راهنمای جامع فنی و مدیریتی وب‌سایت Huis van Cijfers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest: #253b32;
+        --sage: #526b57;
+        --muted-sage: #91a58e;
+        --pale-sage: #c5d0c0;
+        --cream: #eaede5;
+        --white: #ffffff;
+        --ink: #1d2227;
+        --ink-soft: #4f5954;
+        --line: rgba(37, 59, 50, 0.14);
+        --shadow: 0 18px 44px -26px rgba(37, 59, 50, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+        background: var(--cream);
+        color: var(--ink);
+        line-height: 1.82;
+        font-size: 15px;
+      }
+
+      .font-serif-en {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+      }
+
+      .mono,
+      code,
+      pre {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        direction: ltr;
+        unicode-bidi: embed;
+      }
+
+      code {
+        background: rgba(37, 59, 50, 0.08);
+        color: var(--forest);
+        padding: 0.14rem 0.42rem;
+        border-radius: 4px;
+        font-size: 0.85em;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      /* Sidebar Navigation */
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        background: var(--forest);
+        color: var(--cream);
+        padding: 1.75rem 1.35rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .brand-head {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding-bottom: 1.2rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .brand-head svg {
+        width: 34px;
+        height: 30px;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.22rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: #fff;
+        line-height: 1.1;
+      }
+
+      .brand-sub {
+        display: block;
+        font-size: 0.65rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--pale-sage);
+        margin-top: 0.25rem;
+      }
+
+      .toc {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.28rem;
+      }
+
+      .toc a {
+        display: block;
+        padding: 0.48rem 0.75rem;
+        color: rgba(234, 237, 229, 0.84);
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 0.88rem;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+
+      .toc a:hover,
+      .toc a.active {
+        background: rgba(197, 208, 192, 0.18);
+        color: #fff;
+      }
+
+      .sidebar-foot {
+        margin-top: auto;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 0.78rem;
+        color: var(--pale-sage);
+      }
+
+      /* Main Content */
+      main {
+        padding: 2.5rem 3rem 4.5rem;
+        max-width: 1180px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .hero-banner {
+        background: linear-gradient(135deg, var(--forest) 0%, #344e41 65%, var(--sage) 100%);
+        color: #fff;
+        padding: 2.6rem 2.8rem;
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        margin-bottom: 2.4rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .eyebrow {
+        font-size: 0.76rem;
+        letter-spacing: 0.1em;
+        color: var(--pale-sage);
+        font-weight: 600;
+        margin: 0 0 0.5rem;
+      }
+
+      .hero-banner h1 {
+        margin: 0;
+        font-size: clamp(1.7rem, 3vw, 2.35rem);
+        line-height: 1.3;
+        font-weight: 700;
+      }
+
+      .hero-banner p {
+        margin: 0.9rem 0 0;
+        color: rgba(234, 237, 229, 0.9);
+        max-width: 68ch;
+        font-size: 0.98rem;
+      }
+
+      .hero-meta {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.36rem 0.85rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 0.82rem;
+        color: #fff;
+      }
+
+      section {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 2rem 2.2rem;
+        margin-bottom: 1.9rem;
+        box-shadow: 0 10px 30px -24px rgba(37, 59, 50, 0.18);
+        scroll-margin-top: 1.4rem;
+      }
+
+      section h2 {
+        margin: 0 0 0.45rem;
+        font-size: 1.38rem;
+        color: var(--forest);
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .sec-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--cream);
+        border: 1px solid var(--pale-sage);
+        color: var(--forest);
+        font-size: 0.82rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .sec-lead {
+        margin: 0 0 1.4rem;
+        color: var(--ink-soft);
+        font-size: 0.94rem;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.2rem;
+      }
+
+      .stat-card {
+        background: var(--cream);
+        border: 1px solid var(--pale-sage);
+        border-radius: 10px;
+        padding: 1.1rem 1.25rem;
+      }
+
+      .stat-card .label {
+        font-size: 0.78rem;
+        color: var(--sage);
+        font-weight: 600;
+      }
+
+      .stat-card .value {
+        font-size: 1.04rem;
+        font-weight: 700;
+        color: var(--forest);
+        margin-top: 0.2rem;
+      }
+
+      .stat-card p {
+        margin: 0.35rem 0 0;
+        font-size: 0.84rem;
+        color: var(--ink-soft);
+        line-height: 1.6;
+      }
+
+      /* Folder Tree */
+      pre.code-block {
+        background: #1b2a23;
+        color: #eaf0e6;
+        padding: 1.15rem 1.35rem;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.82rem;
+        line-height: 1.68;
+        position: relative;
+        margin: 0.75rem 0 1rem;
+        border: 1px solid rgba(145, 165, 142, 0.25);
+      }
+
+      .code-wrap {
+        position: relative;
+      }
+
+      .copy-btn {
+        position: absolute;
+        top: 0.65rem;
+        right: 0.65rem;
+        background: rgba(234, 237, 229, 0.14);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 6px;
+        padding: 0.28rem 0.68rem;
+        font-size: 0.75rem;
+        font-family: 'Vazirmatn', sans-serif;
+        cursor: pointer;
+        transition: background 0.15s ease;
+        z-index: 2;
+      }
+
+      .copy-btn:hover {
+        background: rgba(197, 208, 192, 0.3);
+      }
+
+      /* Palette Swatches */
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 0.85rem;
+      }
+
+      .swatch {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+        background: #fff;
+      }
+
+      .swatch:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -14px rgba(37, 59, 50, 0.35);
+      }
+
+      .swatch-color {
+        height: 62px;
+      }
+
+      .swatch-info {
+        padding: 0.6rem 0.75rem;
+      }
+
+      .swatch-info strong {
+        display: block;
+        font-size: 0.82rem;
+        color: var(--forest);
+      }
+
+      .swatch-info span {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        color: var(--ink-soft);
+      }
+
+      /* Visual Page Gallery Cards */
+      .page-card {
+        border: 1px solid var(--pale-sage);
+        border-radius: 12px;
+        background: #f8faf6;
+        padding: 1.35rem;
+        margin-bottom: 1.3rem;
+      }
+
+      .page-card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .page-card-head h3 {
+        margin: 0;
+        color: var(--forest);
+        font-size: 1.12rem;
+      }
+
+      .route-badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        background: var(--forest);
+        color: #fff;
+        padding: 0.2rem 0.6rem;
+        border-radius: 6px;
+        direction: ltr;
+      }
+
+      .media-pair {
+        display: grid;
+        grid-template-columns: 1.85fr 1fr;
+        gap: 1rem;
+        align-items: start;
+      }
+
+      .media-box {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .media-box img {
+        display: block;
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+      }
+
+      .media-box.mobile-box img {
+        object-position: center;
+      }
+
+      .media-cap {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .media-cap strong {
+        color: var(--forest);
+      }
+
+      .page-note {
+        margin: 0.9rem 0 0;
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+      }
+
+      .alert-note {
+        margin-top: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        background: #fef9ed;
+        border: 1px solid #e7d4a5;
+        color: #5c4514;
+        font-size: 0.84rem;
+      }
+
+      /* Searchable File Table */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+
+      .filter-bar input {
+        flex: 1;
+        min-width: 240px;
+        padding: 0.65rem 0.95rem;
+        border: 1px solid var(--pale-sage);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        background: #fbfcfa;
+        color: var(--ink);
+      }
+
+      .filter-bar select {
+        padding: 0.65rem 0.9rem;
+        border: 1px solid var(--pale-sage);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.88rem;
+        background: #fbfcfa;
+        color: var(--forest);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+      }
+
+      th,
+      td {
+        text-align: right;
+        padding: 0.72rem 0.85rem;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--cream);
+        color: var(--forest);
+        font-weight: 700;
+        font-size: 0.82rem;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 0.16rem 0.52rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        background: var(--cream);
+        color: var(--sage);
+        border: 1px solid var(--pale-sage);
+        white-space: nowrap;
+      }
+
+      .recipe {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1.15rem 1.3rem;
+        background: #fbfcfa;
+        margin-bottom: 1rem;
+      }
+
+      .recipe h3 {
+        margin: 0 0 0.45rem;
+        font-size: 1.02rem;
+        color: var(--forest);
+      }
+
+      .recipe p {
+        margin: 0 0 0.65rem;
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+      }
+
+      footer.doc-foot {
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 0.82rem;
+        padding-top: 1.2rem;
+      }
+
+      @media (max-width: 980px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          position: relative;
+          height: auto;
+          border-left: none;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .toc {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+        main {
+          padding: 1.5rem 1.2rem 3rem;
+        }
+        .media-pair {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <!-- Sticky Sidebar -->
+      <aside class="sidebar">
+        <div class="brand-head">
+          <svg viewBox="0 0 40 34" fill="none" aria-hidden="true">
+            <path d="M4 17L20 4L36 17V30H4V17Z" stroke="#EAEDE5" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="11" y="21" width="4" height="6" fill="#C5D0C0" />
+            <rect x="18" y="16" width="4" height="11" fill="#EAEDE5" />
+            <rect x="25" y="12" width="4" height="15" fill="#FFFFFF" />
+          </svg>
+          <div>
+            <div class="brand-title">HUIS VAN CIJFERS</div>
+            <span class="brand-sub">Administratie kantoor</span>
+          </div>
+        </div>
+
+        <ul class="toc" id="toc">
+          <li><a href="#overview">۱. معرفی کلی پروژه</a></li>
+          <li><a href="#stack">۲. زبان‌ها و تکنولوژی‌ها</a></li>
+          <li><a href="#structure">۳. ساختار پوشه‌بندی پروژه</a></li>
+          <li><a href="#palette">۴. هویت بصری و پالت رنگ</a></li>
+          <li><a href="#pages-gallery">۵. تصاویر و راهنمای تک‌تک صفحات</a></li>
+          <li><a href="#file-directory">۶. دایرکتوری کامل فایل‌های کد</a></li>
+          <li><a href="#editing-recipes">۷. آموزش ویرایش بخش‌های اصلی</a></li>
+          <li><a href="#deployment">۸. اجرا، بیلد و تنظیم ایمیل (Resend)</a></li>
+          <li><a href="#notes">۹. نکات مهم قبل از لانچ نهایی</a></li>
+        </ul>
+
+        <div class="sidebar-foot">
+          نسخه مستند: دسامبر ۲۰۲۶<br />
+          طراحی و معماری: React + TypeScript + Express
+        </div>
+      </aside>
+
+      <!-- Main Documentation Body -->
+      <main>
+        <header class="hero-banner">
+          <p class="eyebrow">DOCUMENTATION &amp; CLIENT HANDOVER GUIDE</p>
+          <h1>راهنمای جامع معماری، کدنویسی و ویرایش وب‌سایت Huis van Cijfers</h1>
+          <p>
+            این مستند تعاملی برای درک کامل ساختار فنی، تصاویر جداگانه موبایل و دسکتاپ، وظیفه‌ی تک‌تک فایل‌های کد،
+            و روش دقیق ویرایش اطلاعات تماس، متون دوزبانه (هلندی / انگلیسی)، خدمات و پکیج‌ها آماده شده است.
+          </p>
+          <div class="hero-meta">
+            <span class="chip">مؤسس: Shaghayegh Safari</span>
+            <span class="chip">شهر: Tilburg, Netherlands</span>
+            <span class="chip mono">+31 6 45968633</span>
+            <span class="chip">شروع فعالیت: 2015</span>
+            <span class="chip">زبان‌ها: NL (پیش‌فرض) / EN</span>
+          </div>
+        </header>
+
+        <!-- 1. Overview -->
+        <section id="overview">
+          <h2><span class="sec-num">۱</span>معرفی کلی پروژه</h2>
+          <p class="sec-lead">
+            وب‌سایت رسمی دفتر <strong>Huis van Cijfers – Administratie kantoor</strong> یک وب‌اپلیکیشن مدرن، دوزبانه و کاملاً واکنش‌گرا
+            (موبایل، تبلت، دسکتاپ) با ۵ صفحه اصلی و سیستم ارسال فرم تماس واقعی در سمت سرور است.
+          </p>
+          <div class="grid-3">
+            <div class="stat-card">
+              <div class="label">تعداد صفحات (Routes)</div>
+              <div class="value">۵ صفحه مستقل</div>
+              <p>صفحات Home، About، Services، Packages و Contact با لود تنبل (<code>React.lazy</code>) و پیش‌بارگذاری هوشمند.</p>
+            </div>
+            <div class="stat-card">
+              <div class="label">تصاویر بهینه‌شده</div>
+              <div class="value">۱۲ فایل WebP + پرتره</div>
+              <p>هر صفحه دارای تصویر جداگانه دسکتاپ (<code>1376×768</code>) و موبایل (<code>896×1200</code>) با تگ <code>&lt;picture&gt;</code>.</p>
+            </div>
+            <div class="stat-card">
+              <div class="label">ارتباط با کاربر</div>
+              <div class="value">فرم واقعی POST /api/contact</div>
+              <p>اعتبارسنجی سمت کلاینت و سرور + ارسال ایمیل امن از طریق Resend بدون افشای کلید API.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Stack -->
+        <section id="stack">
+          <h2><span class="sec-num">۲</span>زبان‌های برنامه‌نویسی و تکنولوژی‌ها</h2>
+          <p class="sec-lead">تمام فایل‌های کد با TypeScript و کامنت‌های انگلیسی استاندارد مستندسازی شده‌اند تا هر توسعه‌دهنده‌ای به‌سرعت با پروژه کار کند.</p>
+          <div class="grid-2">
+            <div class="stat-card">
+              <div class="label">Frontend Core</div>
+              <div class="value">React 19 + TypeScript + Vite</div>
+              <p>ساختار ماژولار و تایپ‌سیف (بدون خطای تایپ)، بیلد سریع و تقسیم هوشمند فایل‌های خروجی (Code Splitting).</p>
+            </div>
+            <div class="stat-card">
+              <div class="label">Styling &amp; Responsive Design</div>
+              <div class="value">Tailwind CSS v4</div>
+              <p>استایل‌دهی دقیق با تمرکز بر نمایش تمام‌صفحه <code>100svh</code>، تفکیک ظریف موبایل / تبلت / دسکتاپ و کنتراست خوانا.</p>
+            </div>
+            <div class="stat-card">
+              <div class="label">Animation &amp; Icons</div>
+              <div class="value">Motion (Framer Motion) + Lucide</div>
+              <p>انیمیشن‌های آرام معماری، موج دوره‌ای خطوط لوگو در هدر، افکت پرده‌ای تصاویر و رعایت تنظیمات <code>reduced-motion</code>.</p>
+            </div>
+            <div class="stat-card">
+              <div class="label">Backend Server</div>
+              <div class="value">Node.js + Express + Resend</div>
+              <p>سرور <code>server.ts</code> مسیر <code>/api/contact</code> را مدیریت می‌کند و در محیط توسعه Vite middleware را سوار می‌کند.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Folder Structure -->
+        <section id="structure">
+          <h2><span class="sec-num">۳</span>ساختار پوشه‌بندی مرتب پروژه</h2>
+          <p class="sec-lead">تمامی فایل‌ها و تصاویر بر اساس نقش و صفحه دسته‌بندی شده‌اند تا هیچ فایلی سرگردان یا پراکنده نباشد.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="tree-code">کپی</button>
+            <pre class="code-block" id="tree-code">huis-van-cijfers/
+├── index.html                    # Entry HTML, SEO tags, JSON-LD, breakpoint preloads
+├── server.ts                     # Express backend & POST /api/contact (Resend API)
+├── vite.config.ts                # Vite build config + auto copy src/assets -> dist
+├── package.json                  # Dependencies and scripts (dev / build / lint)
+├── docs/
+│   └── CLIENT_HANDOVER_GUIDE.html # Copy of this handover guide
+├── public/
+│   ├── guide.html                # Live browser guide accessible at /guide.html
+│   └── assets/aistudio/          # Original uploaded media files (including founder portrait)
+└── src/
+    ├── main.tsx                  # React root bootstrap
+    ├── App.tsx                   # Language state, lazy routes, SEO sync, PrivacyModal
+    ├── index.css                 # Tailwind v4 tokens, fonts, hero viewport & logo animation
+    ├── assets/images/
+    │   ├── heroes/               # 10 responsive hero WebPs (desktop & mobile pairs)
+    │   │   ├── home-desktop.webp / home-mobile.webp
+    │   │   ├── about-desktop.webp / about-mobile.webp
+    │   │   ├── services-desktop.webp / services-mobile.webp
+    │   │   ├── packages-desktop.webp / packages-mobile.webp
+    │   │   └── contact-desktop.webp / contact-mobile.webp
+    │   └── sections/             # Supporting section visuals
+    │       ├── about-sage-studio.webp
+    │       └── promise-sage-stilllife.webp
+    ├── config/                   # Central editable data (site, services, reviews, partners)
+    ├── translations/             # Bilingual copy dictionaries (nl.ts & en.ts)
+    ├── layouts/                  # Shared Header.tsx and Footer.tsx
+    ├── pages/                    # 5 route pages (Home, About, Services, Packages, Contact)
+    ├── sections/                 # Reusable page content bands (Hero, Intro, About, ...)
+    ├── components/               # BrandMark, LinkedInIcon, PageHeader, PrivacyModal
+    │   └── motion/               # Dedicated animation primitives & easing tokens
+    ├── lib/                      # Lightweight History router & smart route prefetcher
+    ├── services/                 # contactApi.ts client wrapper
+    └── types/                    # Shared TypeScript interfaces</pre>
+          </div>
+        </section>
+
+        <!-- 4. Palette -->
+        <section id="palette">
+          <h2><span class="sec-num">۴</span>هویت بصری و پالت رنگ برند</h2>
+          <p class="sec-lead">برای کپی کردن کد رنگ، روی هر کارت کلیک کنید.</p>
+          <div class="swatch-grid">
+            <div class="swatch" data-hex="#253B32">
+              <div class="swatch-color" style="background:#253B32"></div>
+              <div class="swatch-info"><strong>Forest Green</strong><span>#253B32</span></div>
+            </div>
+            <div class="swatch" data-hex="#526B57">
+              <div class="swatch-color" style="background:#526B57"></div>
+              <div class="swatch-info"><strong>Sage Green</strong><span>#526B57</span></div>
+            </div>
+            <div class="swatch" data-hex="#91A58E">
+              <div class="swatch-color" style="background:#91A58E"></div>
+              <div class="swatch-info"><strong>Muted Sage</strong><span>#91A58E</span></div>
+            </div>
+            <div class="swatch" data-hex="#C5D0C0">
+              <div class="swatch-color" style="background:#C5D0C0"></div>
+              <div class="swatch-info"><strong>Pale Sage</strong><span>#C5D0C0</span></div>
+            </div>
+            <div class="swatch" data-hex="#EAEDE5">
+              <div class="swatch-color" style="background:#EAEDE5;border-bottom:1px solid #d5dcd0"></div>
+              <div class="swatch-info"><strong>Warm Cream</strong><span>#EAEDE5</span></div>
+            </div>
+            <div class="swatch" data-hex="#1D2227">
+              <div class="swatch-color" style="background:#1D2227"></div>
+              <div class="swatch-info"><strong>Editorial Ink</strong><span>#1D2227</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Visual Gallery -->
+        <section id="pages-gallery">
+          <h2><span class="sec-num">۵</span>تصاویر و توضیح دقیق تک‌تک صفحات</h2>
+          <p class="sec-lead">
+            در این بخش تصویر واقعی دسکتاپ و موبایل هر صفحه به همراه مسیر فایل، سایز و کامپوننت مربوطه نمایش داده شده است.
+            سایه‌ی کرم روی عکس‌ها (Overlay) در موبایل، تبلت و دسکتاپ سبک‌تر شده تا تصاویر شفاف و زنده دیده شوند.
+          </p>
+
+          <!-- Home -->
+          <article class="page-card">
+            <div class="page-card-head">
+              <h3>صفحه اصلی (Home)</h3>
+              <span class="route-badge">/</span>
+            </div>
+            <div class="media-pair">
+              <div class="media-box">
+                <img src="/src/assets/images/heroes/home-desktop.webp" alt="Home desktop hero" />
+                <div class="media-cap">
+                  <strong>نسخه دسکتاپ (<code>&gt;= 1024px</code>) — 1376×768</strong>
+                  <span class="mono">src/assets/images/heroes/home-desktop.webp</span>
+                </div>
+              </div>
+              <div class="media-box mobile-box">
+                <img src="/src/assets/images/heroes/home-mobile.webp" alt="Home mobile hero" />
+                <div class="media-cap">
+                  <strong>نسخه موبایل/تبلت (<code>&lt; 1024px</code>) — 896×1200</strong>
+                  <span class="mono">src/assets/images/heroes/home-mobile.webp</span>
+                </div>
+              </div>
+            </div>
+            <p class="page-note">
+              مدیریت‌شده در <code>src/pages/HomePage.tsx</code> و <code>src/sections/HeroSection.tsx</code>. شامل پیش‌بارگذاری جداگانه موبایل/دسکتاپ در <code>index.html</code> برای سرعت بسیار بالای بارگذاری اولیه (LCP).
+            </p>
+          </article>
+
+          <!-- About -->
+          <article class="page-card">
+            <div class="page-card-head">
+              <h3>صفحه درباره ما (About – Shaghayegh Safari)</h3>
+              <span class="route-badge">/about</span>
+            </div>
+            <div class="media-pair">
+              <div class="media-box">
+                <img src="/src/assets/images/heroes/about-desktop.webp" alt="About desktop hero" />
+                <div class="media-cap">
+                  <strong>هیرو دسکتاپ — 1376×768</strong>
+                  <span class="mono">src/assets/images/heroes/about-desktop.webp</span>
+                </div>
+              </div>
+              <div class="media-box mobile-box">
+                <img src="/src/assets/images/heroes/about-mobile.webp" alt="About mobile hero" />
+                <div class="media-cap">
+                  <strong>هیرو موبایل/تبلت — 896×1200</strong>
+                  <span class="mono">src/assets/images/heroes/about-mobile.webp</span>
+                </div>
+              </div>
+            </div>
+            <div class="media-pair" style="margin-top:1rem;grid-template-columns:1fr 1fr;">
+              <div class="media-box">
+                <img src="/assets/aistudio/image_1252913f.png" alt="Founder portrait in About section" style="object-position:50% 20%" />
+                <div class="media-cap">
+                  <strong>پرتره مؤسس در بخش <code>#about</code> (نسبت <code>3:2</code>)</strong>
+                  <span class="mono">/assets/aistudio/image_1252913f.png</span>
+                </div>
+              </div>
+              <div class="media-box">
+                <img src="/src/assets/images/sections/about-sage-studio.webp" alt="Home About preview studio visual" />
+                <div class="media-cap">
+                  <strong>تصویر پیش‌نمایش درباره ما در صفحه Home</strong>
+                  <span class="mono">src/assets/images/sections/about-sage-studio.webp</span>
+                </div>
+              </div>
+            </div>
+            <p class="page-note">
+              مدیریت‌شده در <code>src/pages/AboutPage.tsx</code> و <code>src/sections/AboutSection.tsx</code>. سابقه حرفه‌ای از سال <strong>2015</strong>، موقعیت <strong>Tilburg, Netherlands</strong> و لینک مستقیم LinkedIn در زیر توضیح تصویر.
+            </p>
+          </article>
+
+          <!-- Services -->
+          <article class="page-card">
+            <div class="page-card-head">
+              <h3>صفحه خدمات (Services)</h3>
+              <span class="route-badge">/services</span>
+            </div>
+            <div class="media-pair">
+              <div class="media-box">
+                <img src="/src/assets/images/heroes/services-desktop.webp" alt="Services desktop hero" />
+                <div class="media-cap">
+                  <strong>هیرو دسکتاپ — 1376×768</strong>
+                  <span class="mono">src/assets/images/heroes/services-desktop.webp</span>
+                </div>
+              </div>
+              <div class="media-box mobile-box">
+                <img src="/src/assets/images/heroes/services-mobile.webp" alt="Services mobile hero" />
+                <div class="media-cap">
+                  <strong>هیرو موبایل/تبلت — 896×1200</strong>
+                  <span class="mono">src/assets/images/heroes/services-mobile.webp</span>
+                </div>
+              </div>
+            </div>
+            <p class="page-note">
+              مدیریت‌شده در <code>src/pages/ServicesPage.tsx</code>، <code>src/sections/ServicesSection.tsx</code> و لیست داده‌ها در <code>src/config/services.ts</code> (شامل ۴ دسته‌بندی اصلی و ۶ خدمت تکمیلی).
+            </p>
+          </article>
+
+          <!-- Packages -->
+          <article class="page-card">
+            <div class="page-card-head">
+              <h3>صفحه پکیج‌ها (Packages)</h3>
+              <span class="route-badge">/packages</span>
+            </div>
+            <div class="media-pair">
+              <div class="media-box">
+                <img src="/src/assets/images/heroes/packages-desktop.webp" alt="Packages desktop hero" />
+                <div class="media-cap">
+                  <strong>هیرو دسکتاپ (سه زونکن Basis / Compleet / Premium) — 1376×768</strong>
+                  <span class="mono">src/assets/images/heroes/packages-desktop.webp</span>
+                </div>
+              </div>
+              <div class="media-box mobile-box">
+                <img src="/src/assets/images/heroes/packages-mobile.webp" alt="Packages mobile hero" />
+                <div class="media-cap">
+                  <strong>هیرو موبایل/تبلت — 896×1200</strong>
+                  <span class="mono">src/assets/images/heroes/packages-mobile.webp</span>
+                </div>
+              </div>
+            </div>
+            <p class="page-note">
+              مدیریت‌شده در <code>src/pages/PackagesPage.tsx</code> و <code>src/sections/PackagesSection.tsx</code> به همراه جدول مقایسه کامل با اسکرول افقی روی موبایل.
+            </p>
+          </article>
+
+          <!-- Contact -->
+          <article class="page-card">
+            <div class="page-card-head">
+              <h3>صفحه تماس با ما (Contact)</h3>
+              <span class="route-badge">/contact</span>
+            </div>
+            <div class="media-pair">
+              <div class="media-box">
+                <img src="/src/assets/images/heroes/contact-desktop.webp" alt="Contact desktop hero" />
+                <div class="media-cap">
+                  <strong>هیرو دسکتاپ (با <code>tone="dark-edge"</code> برای خوانایی متن) — 1376×768</strong>
+                  <span class="mono">src/assets/images/heroes/contact-desktop.webp</span>
+                </div>
+              </div>
+              <div class="media-box mobile-box">
+                <img src="/src/assets/images/heroes/contact-mobile.webp" alt="Contact mobile hero" />
+                <div class="media-cap">
+                  <strong>هیرو موبایل/تبلت — 896×1200</strong>
+                  <span class="mono">src/assets/images/heroes/contact-mobile.webp</span>
+                </div>
+              </div>
+            </div>
+            <div class="alert-note">
+              <strong>نکته بررسی:</strong> داخل تصویر <code>contact-desktop.webp</code> روی کارت ویزیت کوچک متن نمونه <em>Sara van Dijk / Amsterdam / +31 6 12 34 56 78</em> دیده می‌شود. همچنین برای <code>contact-mobile.webp</code> همان فایل <code>image_5feae862.png</code> که در پیام ارسال شده بود قرار داده شده است. هر زمان مایل بودید تصویر جدید جایگزین می‌شود.
+            </div>
+          </article>
+
+          <!-- Promise visual -->
+          <article class="page-card" style="margin-bottom:0">
+            <div class="page-card-head">
+              <h3>بخش تعهد و وعده برند (Promise Band)</h3>
+              <span class="route-badge">Home &amp; Shared</span>
+            </div>
+            <div class="media-box" style="max-width:520px">
+              <img src="/src/assets/images/sections/promise-sage-stilllife.webp" alt="Promise still life" />
+              <div class="media-cap">
+                <strong>تصویر بخش تعهد ما — نسبت <code>16:9</code></strong>
+                <span class="mono">src/assets/images/sections/promise-sage-stilllife.webp</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 6. Searchable File Directory -->
+        <section id="file-directory">
+          <h2><span class="sec-num">۶</span>دایرکتوری کامل فایل‌های کد</h2>
+          <p class="sec-lead">برای پیدا کردن سریع فایل موردنظر، نام یا توضیح آن را جستجو یا بر اساس دسته فیلتر کنید.</p>
+          <div class="filter-bar">
+            <input type="search" id="fileSearch" placeholder="جستجو در نام یا وظیفه فایل (مثلاً Header، phone، packages...)" />
+            <select id="categoryFilter">
+              <option value="all">همه دسته‌ها</option>
+              <option value="Config">تنظیمات و داده (Config)</option>
+              <option value="Pages">صفحات (Pages)</option>
+              <option value="Sections">بخش‌ها (Sections)</option>
+              <option value="Layouts">هدر و فوتر (Layouts)</option>
+              <option value="Components">کامپوننت‌ها (Components)</option>
+              <option value="Motion">انیمیشن (Motion)</option>
+              <option value="Translations">ترجمه‌ها (Translations)</option>
+              <option value="Core">هسته و سرور (Core / Server)</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>مسیر فایل</th>
+                  <th>دسته</th>
+                  <th>نقش و توضیح ویرایش</th>
+                </tr>
+              </thead>
+              <tbody id="fileTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. Editing Recipes -->
+        <section id="editing-recipes">
+          <h2><span class="sec-num">۷</span>آموزش گام‌به‌گام ویرایش بخش‌های اصلی</h2>
+          <p class="sec-lead">بیش از ۹۰٪ تغییرات روزمره فقط در ۳ فایل انجام می‌شود.</p>
+
+          <div class="recipe">
+            <h3>الف) تغییر شماره تلفن، ایمیل، شهر، LinkedIn یا عنوان زیر لوگو</h3>
+            <p>فایل <code>src/config/site.ts</code> را باز کرده و شیء <code>SITE_CONFIG</code> را ویرایش کنید:</p>
+            <div class="code-wrap">
+              <button class="copy-btn" data-copy="recipe-site">کپی</button>
+              <pre class="code-block" id="recipe-site">brandName: 'HUIS VAN CIJFERS',
+category: 'Administratie kantoor',   // Text shown beneath the Header logo
+contact: {
+  email: 'info@huisvancijfers.nl',
+  phone: '+31 6 45968633',           // Display format with Netherlands +31 prefix
+  phoneHref: 'tel:+31645968633',     // Clickable URI (no spaces)
+  city: 'Tilburg',
+  linkedin: 'https://www.linkedin.com/in/safariv2',
+}</pre>
+            </div>
+          </div>
+
+          <div class="recipe">
+            <h3>ب) تغییر متن‌های هلندی یا انگلیسی سایت</h3>
+            <p>متن‌های هلندی در <code>src/translations/nl.ts</code> و متن‌های انگلیسی در <code>src/translations/en.ts</code> هستند. برای حفظ هماهنگی، هر تغییری را در هر دو فایل اعمال کنید (مثل تیتر هیرو، داستان صفحه About یا <code>footer.descriptor</code>).</p>
+          </div>
+
+          <div class="recipe">
+            <h3>ج) ویرایش لیست خدمات و پکیج‌ها (Basis / Compleet / Premium)</h3>
+            <p>آیتم‌ها، توضیحات و ویژگی‌های پکیج‌ها در <code>src/config/services.ts</code> نگهداری می‌شوند و جدول مقایسه در <code>packageCompare.rows</code> داخل فایل‌های ترجمه قرار دارد.</p>
+          </div>
+
+          <div class="recipe">
+            <h3>د) جایگزینی تصاویر هیرو (موبایل و دسکتاپ جداگانه)</h3>
+            <p>تصویر جدید را به فرمت <strong>WebP</strong> در پوشه <code>src/assets/images/heroes/</code> قرار دهید (با همان نام مثلاً <code>services-desktop.webp</code> و <code>services-mobile.webp</code>). سایز پیشنهادی دسکتاپ <code>1376×768</code> و موبایل <code>896×1200</code> است.</p>
+          </div>
+
+          <div class="recipe">
+            <h3>هـ) تنظیم شدت سایه / ابر روی عکس‌های هیرو</h3>
+            <p>گرادیان کرم روی عکس‌ها در <code>src/sections/HeroSection.tsx</code> (برای Home) و <code>src/components/PageHeader.tsx</code> (برای بقیه صفحات) قرار دارد. کلاس <code>lg:hidden</code> کنترل‌کننده موبایل و تبلت (<code>md:</code>) و کلاس <code>hidden lg:block</code> کنترل‌کننده دسکتاپ است.</p>
+          </div>
+        </section>
+
+        <!-- 8. Deployment -->
+        <section id="deployment">
+          <h2><span class="sec-num">۸</span>اجرا، بیلد و راه‌اندازی فرم ایمیل (Resend)</h2>
+          <p class="sec-lead">فرم تماس به‌صورت واقعی به سرور Express متصل است و کلید API هرگز در کد کلاینت قرار نمی‌گیرد.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="cmd-code">کپی</button>
+            <pre class="code-block" id="cmd-code"># Install packages
+npm install
+
+# Start local development server (port 3000)
+npm run dev
+
+# Type-check with TypeScript
+npm run lint
+
+# Build production bundle into dist/
+npm run build</pre>
+          </div>
+          <p class="page-note">برای فعال‌سازی ارسال ایمیل زنده از فرم تماس، مقادیر زیر را در فایل <code>.env</code> روی سرور قرار دهید (کلید را در Git ذخیره نکنید):</p>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="env-code">کپی</button>
+            <pre class="code-block" id="env-code">RESEND_API_KEY=your_resend_api_key
+CONTACT_TO_EMAIL=info@huisvancijfers.nl
+CONTACT_FROM_EMAIL=website@huisvancijfers.nl
+ALLOWED_ORIGINS=https://huisvancijfers.nl</pre>
+          </div>
+        </section>
+
+        <!-- 9. Notes -->
+        <section id="notes">
+          <h2><span class="sec-num">۹</span>چک‌لیست نهایی قبل از انتشار عمومی</h2>
+          <ul>
+            <li>آدرس وب‌سایت از فوتر حذف شده و آیکون تلفن کنار شماره <code>+31 6 45968633</code> در هدر موبایل، فوتر و صفحه تماس قرار دارد.</li>
+            <li>تمام ۴۱ فایل کد TypeScript/TSX دارای توضیحات و کامنت‌های استاندارد انگلیسی در ابتدای فایل هستند.</li>
+            <li>در صورت تمایل، متن دیوار داخل پرتره مؤسس در صفحه About (<code>/assets/aistudio/image_1252913f.png</code>) و کارت ویزیت کوچک داخل عکس دسکتاپ صفحه Contact قابل به‌روزرسانی هستند.</li>
+            <li>برای صفحه Contact Mobile می‌توانید در آینده عکس اختصاصی متفاوتی جایگزین <code>heroes/contact-mobile.webp</code> کنید.</li>
+            <li>پیش از معرفی عمومی، رکوردهای DNS دامنه (SPF / DKIM) را برای ارسال مطمئن ایمیل‌ها در Resend تنظیم کنید.</li>
+          </ul>
+        </section>
+
+        <footer class="doc-foot">
+          مستند فنی وب‌سایت <strong>Huis van Cijfers – Administratie kantoor</strong> · تولیدشده برای تحویل حرفه‌ای پروژه
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      const FILES = [
+        ['src/config/site.ts', 'Config', 'مرکز اصلی اطلاعات تماس (+31، ایمیل، Tilburg، LinkedIn)، نام برند، زیرنویس Administratie kantoor و ایمپورت تمام تصاویر.'],
+        ['src/config/services.ts', 'Config', 'داده‌های ۴ خدمت اصلی، ۶ خدمت تکمیلی و محتوای کامل ۳ پکیج Basis، Compleet و Premium.'],
+        ['src/config/partners.ts', 'Config', 'تنظیمات و اطلاعات همکاران / ابزارها (در صورت نیاز).'],
+        ['src/config/reviews.ts', 'Config', 'داده‌های دیدگاه مشتریان (در صورت فعال‌سازی).'],
+        ['src/translations/nl.ts', 'Translations', 'تمام متون هلندی سایت، سئو صفحات، پیام‌های خطای فرم و توضیحات alt تصاویر.'],
+        ['src/translations/en.ts', 'Translations', 'تمام متون انگلیسی سایت هم‌تراز با فایل هلندی.'],
+        ['src/translations/index.ts', 'Translations', 'تجمیع دیکشنری‌های NL/EN و تایپ مشترک ترجمه‌ها.'],
+        ['src/pages/HomePage.tsx', 'Pages', 'ساختار صفحه اصلی (/) شامل هیرو، معرفی، پیش‌نمایش خدمات، مؤسس، پکیج‌ها و وعده برند.'],
+        ['src/pages/AboutPage.tsx', 'Pages', 'صفحه درباره ما (/about) با هیرو تمام‌صفحه اختصاصی و بیوگرافی مؤسس.'],
+        ['src/pages/ServicesPage.tsx', 'Pages', 'صفحه خدمات (/services) با آکاردئون موبایل و گرید دسکتاپ برای ۴ دسته اصلی و ۶ خدمت تکمیلی.'],
+        ['src/pages/PackagesPage.tsx', 'Pages', 'صفحه پکیج‌ها (/packages) به همراه جدول مقایسه واکنش‌گرا.'],
+        ['src/pages/ContactPage.tsx', 'Pages', 'صفحه تماس (/contact) با دریافت موضوع پیش‌انتخاب‌شده از سایر صفحات.'],
+        ['src/sections/HeroSection.tsx', 'Sections', 'هیرو سکشن تمام‌صفحه Home با تگ <picture> مجزا و سایه سبک‌تر موبایل/تبلت/دسکتاپ.'],
+        ['src/sections/IntroSection.tsx', 'Sections', 'بخش معرفی سه‌ستونه بعد از هیرو در صفحه اصلی.'],
+        ['src/sections/AboutSection.tsx', 'Sections', 'بخش داستان Shaghayegh Safari، پرتره اصلی (3:2)، لینک LinkedIn و تایم‌لاین سوابق از سال 2015.'],
+        ['src/sections/ServicesSection.tsx', 'Sections', 'بخش ۶ خدمت تکمیلی شماره‌گذاری‌شده (۰۱ تا ۰۶) متصل به فرم تماس.'],
+        ['src/sections/PackagesSection.tsx', 'Sections', 'نمایش کارت‌های تعاملی سه پکیج با قابلیت باز و بسته کردن لیست امکانات در موبایل.'],
+        ['src/sections/PromiseSection.tsx', 'Sections', 'بخش سبز تیره تعهد برند همراه با تصویر دفترچه مینیمال.'],
+        ['src/sections/ContactSection.tsx', 'Sections', 'اطلاعات تماس (کپی ایمیل، تلفن +31، شهر Tilburg، LinkedIn) و فرم واقعی تماس.'],
+        ['src/layouts/Header.tsx', 'Layouts', 'هدر دوحالته شناور موبایل و شفاف‌به-جامد دسکتاپ با انیمیشن لوگو، منو، سوئیچ زبان و دراور موبایل.'],
+        ['src/layouts/Footer.tsx', 'Layouts', 'فوتر سبز تیره بدون آدرس دامنه، شامل ایمیل، تلفن +31 با آیکون، LinkedIn و مودال حریم خصوصی.'],
+        ['src/components/PageHeader.tsx', 'Components', 'هیرو سکشن مشترک صفحات داخلی با پشتیبانی <picture>، ابعاد دقیق و دو حالت سایه light / dark-edge.'],
+        ['src/components/BrandMark.tsx', 'Components', 'لوگوی برداری خانه و سه میله صعودی با حرکت موجی دوره‌ای هر ۶ ثانیه.'],
+        ['src/components/LinkedInIcon.tsx', 'Components', 'آیکون تک‌رنگ استاندارد LinkedIn استفاده‌شده در هدر/فوتر/درباره ما/تماس.'],
+        ['src/components/PrivacyModal.tsx', 'Components', 'دیالوگ حریم خصوصی دوزبانه قابل دسترس از فوتر.'],
+        ['src/components/motion/CurtainImage.tsx', 'Motion', 'قاب انیمیشن پرده‌ای تصاویر با پارالاکس نرم و مدیریت خطای بارگذاری.'],
+        ['src/components/motion/DraftedRule.tsx', 'Motion', 'خطوط نازک معماری با انیمیشن ترسیم افقی.'],
+        ['src/components/motion/KineticLabel.tsx', 'Motion', 'افکت ریزحرکت متن دکمه‌های اصلی.'],
+        ['src/components/motion/MagneticButton.tsx', 'Motion', 'حرکت ظریف آهنربایی دکمه‌ها روی دسکتاپ.'],
+        ['src/components/motion/MaskedText.tsx', 'Motion', 'ظهور عمودی نرم تیترهای نمایشی.'],
+        ['src/components/motion/ScrollProgressButton.tsx', 'Motion', 'دکمه شناور کناری تماس و ایمیل حین اسکرول.'],
+        ['src/components/motion/SpotlightCard.tsx', 'Motion', 'کارت دارای نور نرم دنبال‌کننده موس.'],
+        ['src/components/motion/tokens.ts', 'Motion', 'تنظیمات مشترک سرعت، Easing و ViewPort انیمیشن‌ها.'],
+        ['src/App.tsx', 'Core', 'پوسته اصلی، مدیریت زبان، مسیریابی Lazy، به‌روزرسانی خودکار SEO و مودال‌ها.'],
+        ['src/main.tsx', 'Core', 'نقطه شروع اجرای React در مرورگر.'],
+        ['src/index.css', 'Core', 'فونت‌ها، متغیرهای Tailwind v4، کلاس hero-viewport و کی‌فریم انیمیشن لوگو.'],
+        ['src/lib/router.tsx', 'Core', 'روتر سبک History API برای آدرس‌های تمیز بدون وابستگی اضافی.'],
+        ['src/lib/prefetch.ts', 'Core', 'پیش‌بارگذاری صفحات و تصاویر هیرو در حالت بیکاری یا هاور لینک‌ها.'],
+        ['src/services/contactApi.ts', 'Core', 'ارسال درخواست فرم تماس به مسیر سمت سرور POST /api/contact.'],
+        ['src/types/index.ts', 'Core', 'تایپ‌های مشترک TypeScript کل پروژه.'],
+        ['server.ts', 'Core', 'سرور Express سمت بک‌اند، اعتبارسنجی ورودی‌ها، محدودیت نرخ و اتصال به Resend.'],
+        ['vite.config.ts', 'Core', 'پیکربندی Vite و کپی خودکار پوشه src/assets به خروجی dist/.'],
+      ];
+
+      const tbody = document.getElementById('fileTableBody');
+      const searchInput = document.getElementById('fileSearch');
+      const catSelect = document.getElementById('categoryFilter');
+
+      function renderFiles() {
+        const q = searchInput.value.trim().toLowerCase();
+        const cat = catSelect.value;
+        const filtered = FILES.filter(([path, category, desc]) => {
+          const okCat = cat === 'all' || category === cat;
+          const okQ =
+            !q ||
+            path.toLowerCase().includes(q) ||
+            category.toLowerCase().includes(q) ||
+            desc.toLowerCase().includes(q);
+          return okCat && okQ;
+        });
+
+        tbody.innerHTML = filtered.length
+          ? filtered
+              .map(
+                ([path, category, desc]) => `
+            <tr>
+              <td><code>${path}</code></td>
+              <td><span class="tag">${category}</span></td>
+              <td>${desc}</td>
+            </tr>`,
+              )
+              .join('')
+          : `<tr><td colspan="3" style="text-align:center;color:#4f5954;padding:1.5rem">موردی مطابق جستجوی شما پیدا نشد.</td></tr>`;
+      }
+
+      searchInput.addEventListener('input', renderFiles);
+      catSelect.addEventListener('change', renderFiles);
+      renderFiles();
+
+      // Copy code buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-copy');
+          const el = document.getElementById(id);
+          if (!el) return;
+          try {
+            await navigator.clipboard.writeText(el.textContent || '');
+            const prev = btn.textContent;
+            btn.textContent = 'کپی شد ✓';
+            setTimeout(() => (btn.textContent = prev), 1600);
+          } catch {
+            btn.textContent = 'ناموفق';
+          }
+        });
+      });
+
+      // Clickable palette swatches
+      document.querySelectorAll('.swatch').forEach((swatch) => {
+        swatch.addEventListener('click', async () => {
+          const hex = swatch.getAttribute('data-hex');
+          const span = swatch.querySelector('span');
+          try {
+            await navigator.clipboard.writeText(hex);
+            span.textContent = 'کپی شد ✓';
+            setTimeout(() => (span.textContent = hex), 1300);
+          } catch {}
+        });
+      });
+
+      // Active sidebar TOC highlight
+      const tocLinks = Array.from(document.querySelectorAll('.toc a'));
+      const sections = tocLinks
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              tocLinks.forEach((l) => l.classList.remove('active'));
+              const active = tocLinks.find((l) => l.getAttribute('href') === '#' + entry.target.id);
+              active?.classList.add('active');
+            }
+          });
+        },
+        {rootMargin: '-25% 0px -65% 0px'},
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    </script>
+  </body>
+</html>

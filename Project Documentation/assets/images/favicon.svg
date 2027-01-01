@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Huis van Cijfers">
+  <rect width="64" height="64" rx="10" fill="#253B32"/>
+  <path d="M10 31.5L32 14L54 31.5" fill="none" stroke="#EAEDE5" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M16 28V48M48 28V48M10 48H54" fill="none" stroke="#EAEDE5" stroke-width="2.6" stroke-linecap="square"/>
+  <rect x="21" y="39" width="5.5" height="9" fill="#91A58E"/>
+  <rect x="29.25" y="33.5" width="5.5" height="14.5" fill="#EAEDE5"/>
+  <rect x="37.5" y="27.5" width="5.5" height="20.5" fill="#EAEDE5"/>
+</svg>

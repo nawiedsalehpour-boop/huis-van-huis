@@ -1,0 +1,488 @@
+@import "tailwindcss";
+
+/*
+ * HUIS VAN CIJFERS — Approved Sage Green Design System
+ * Style: Calm, Contemporary, Editorial Boutique Accounting
+ *
+ * Official Brand Palette:
+ *   Deep Forest Green  #253B32  (Main headings, dark sections, key anchors)
+ *   Olive Green        #526B57  (Primary buttons and strong accents)
+ *   Sage Green         #91A58E  (Secondary accents, subtle borders, cards)
+ *   Soft Sage          #C5D0C0  (Background accents and soft surfaces)
+ *   Warm Cream         #EAEDE5  (Main page background)
+ *   White              #FFFFFF  (Cards and clean content surfaces)
+ *   Deep Charcoal      #1D2227  (Primary body text)
+ */
+
+@theme {
+  /* Approved Brand Colors */
+  --color-forest: #253b32;
+  --color-olive: #526b57;
+  --color-sage: #91a58e;
+  --color-soft-sage: #c5d0c0;
+  --color-cream: #eaede5;
+  --color-surface: #ffffff;
+  --color-charcoal: #1d2227;
+  --color-muted: #4f5954;
+
+  /* Editorial Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+  --bg-primary: #eaede5;
+  --bg-alt: #ffffff;
+  --bg-soft-sage: #c5d0c0;
+  --color-forest: #253b32;
+  --color-olive: #526b57;
+  --color-sage: #91a58e;
+  --text-primary: #1d2227;
+  --text-heading: #253b32;
+  --text-muted: #4f5954;
+  --border-subtle: rgba(145, 165, 142, 0.38);
+  --border-strong: #91a58e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  @media (max-width: 1023px) {
+    html,
+    body,
+    #root {
+      overflow-x: hidden;
+    }
+  }
+
+  input[type="date"] {
+    min-height: 48px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #c5d0c0;
+    color: #253b32;
+  }
+
+  :focus-visible {
+    outline: 2px solid #253b32;
+    outline-offset: 3px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft editorial image hover settle */
+.editorial-image {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .editorial-image {
+  transform: scale(1.022);
+}
+
+/* Subtle directional link underline (editorial text links & footer nav) */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* 1. Signature rising curtain fill — reserved ONLY for the flagship Home Hero primary CTA */
+.btn-ink-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-ink-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #253b32;
+  transform: translateY(102%);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-ink-sweep:hover::before,
+.btn-ink-sweep:focus-visible::before {
+  transform: translateY(0%);
+}
+
+/* 2. Quiet tonal darken & subtle settle — used on Header CTA & compact solid utilities */
+.btn-tonal {
+  transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-tonal:hover {
+  background-color: #253b32;
+  box-shadow: 0 10px 22px -14px rgba(37, 59, 50, 0.55);
+}
+
+.btn-tonal:active {
+  transform: scale(0.985);
+}
+
+/* 3. Horizontal soft-sage slide wash — used on secondary editorial buttons (e.g. About preview) */
+.btn-sage-slide {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-sage-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #c5d0c0;
+  transform: translateX(-102%);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-sage-slide:hover::before,
+.btn-sage-slide:focus-visible::before {
+  transform: translateX(0%);
+}
+
+.btn-sage-slide:hover,
+.btn-sage-slide:focus-visible {
+  border-color: #253b32;
+}
+
+/* 4. Gentle vertical elevation lift — used on lower-page CTA bands */
+.btn-elevate {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-elevate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -16px rgba(37, 59, 50, 0.45);
+}
+
+.btn-elevate:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+/* 5. Diagonal architectural light sheen — used on the Contact Form submit button */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.18) 48%,
+    transparent 74%
+  );
+  transform: translateX(-115%);
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:not(:disabled):hover::after,
+.btn-sheen:not(:disabled):focus-visible::after {
+  transform: translateX(115%);
+}
+
+.btn-sheen:not(:disabled):hover {
+  background-color: #3f5846;
+  box-shadow: 0 14px 26px -14px rgba(37, 59, 50, 0.52);
+}
+
+/* 6. Quiet outlined fill — used on standard package cards (Basis & Premium) */
+.btn-outline-fill {
+  transition: background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-outline-fill:hover,
+.btn-outline-fill:focus-visible {
+  background-color: #253b32;
+  border-color: #253b32;
+  color: #ffffff;
+}
+
+/* Ultra-subtle organic linen paper grain (pointer-events none) */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@keyframes scroll-cue-glide {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-cue {
+  animation: scroll-cue-glide 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Periodic subtle wave for the three ascending bars inside the Header house logo */
+@keyframes brand-bar-wave-1 {
+  0%, 78%, 100% {
+    transform: scaleY(1);
+  }
+  84% {
+    transform: scaleY(1.3);
+  }
+  91% {
+    transform: scaleY(0.74);
+  }
+}
+
+@keyframes brand-bar-wave-2 {
+  0%, 78%, 100% {
+    transform: scaleY(1);
+  }
+  84% {
+    transform: scaleY(1.22);
+  }
+  91% {
+    transform: scaleY(0.78);
+  }
+}
+
+@keyframes brand-bar-wave-3 {
+  0%, 78%, 100% {
+    transform: scaleY(1);
+  }
+  84% {
+    transform: scaleY(1.13);
+  }
+  91% {
+    transform: scaleY(0.84);
+  }
+}
+
+.brand-bar-pulse-1,
+.brand-bar-pulse-2,
+.brand-bar-pulse-3 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.brand-bar-pulse-1 {
+  animation: brand-bar-wave-1 6s cubic-bezier(0.22, 1, 0.36, 1) 1.4s infinite;
+}
+
+.brand-bar-pulse-2 {
+  animation: brand-bar-wave-2 6s cubic-bezier(0.22, 1, 0.36, 1) 1.54s infinite;
+}
+
+.brand-bar-pulse-3 {
+  animation: brand-bar-wave-3 6s cubic-bezier(0.22, 1, 0.36, 1) 1.68s infinite;
+}
+
+/* Exact single-viewport fit across mobile, tablet, and desktop */
+.hero-viewport {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  max-height: 100vh;
+  max-height: 100svh;
+  overflow: hidden;
+}
+
+/* Safety fallback only for very short landscape phones (e.g. rotated 667×375) */
+@media (max-height: 460px) {
+  .hero-viewport {
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile-only (< 768px) layered organic wave gradient for Hero bottom edge across all pages.
+ * Palette: Forest #173D30, Olive #78866A, Sage #B9C5A8, Soft Gold #C5A66A, Warm Cream #F1EBDD.
+ * Strictly scoped to mobile so tablet (>= 768px) and desktop (>= 1024px) remain completely unchanged. */
+@media (max-width: 767px) {
+  .mobile-hero-wave {
+    bottom: -1px;
+    z-index: 2;
+    height: clamp(132px, 34vw, 190px);
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 768 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23173D30' stop-opacity='0.34'/%3E%3Cstop offset='55%25' stop-color='%23173D30' stop-opacity='0.64'/%3E%3Cstop offset='100%25' stop-color='%2378866A' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23173D30' stop-opacity='0.90'/%3E%3Cstop offset='60%25' stop-color='%23173D30' stop-opacity='0.96'/%3E%3Cstop offset='100%25' stop-color='%23253B32' stop-opacity='0.98'/%3E%3C/linearGradient%3E%3ClinearGradient id='g3' x1='0' y1='0' x2='1' y2='0.8'%3E%3Cstop offset='0%25' stop-color='%2378866A' stop-opacity='0.92'/%3E%3Cstop offset='100%25' stop-color='%235D6B51' stop-opacity='0.97'/%3E%3C/linearGradient%3E%3ClinearGradient id='g4' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23B9C5A8' stop-opacity='0.94'/%3E%3Cstop offset='100%25' stop-color='%23CED7C1' stop-opacity='0.98'/%3E%3C/linearGradient%3E%3ClinearGradient id='g5' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23C5A66A' stop-opacity='0.44'/%3E%3Cstop offset='50%25' stop-color='%23D6BD89' stop-opacity='0.52'/%3E%3Cstop offset='100%25' stop-color='%23C5A66A' stop-opacity='0.34'/%3E%3C/linearGradient%3E%3ClinearGradient id='g6' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F1EBDD' stop-opacity='1'/%3E%3Cstop offset='52%25' stop-color='%23F1EBDD' stop-opacity='1'/%3E%3Cstop offset='100%25' stop-color='%23EAEDE5' stop-opacity='1'/%3E%3C/linearGradient%3E%3ClinearGradient id='goldLine' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23C5A66A' stop-opacity='0.15'/%3E%3Cstop offset='40%25' stop-color='%23C5A66A' stop-opacity='0.72'/%3E%3Cstop offset='75%25' stop-color='%23E3CF9F' stop-opacity='0.60'/%3E%3Cstop offset='100%25' stop-color='%23C5A66A' stop-opacity='0.15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,88 C155,34 315,126 485,68 C605,26 695,78 768,52 L768,200 L0,200 Z' fill='url(%23g1)'/%3E%3Cpath d='M0,122 C150,48 285,66 420,118 C545,164 655,86 768,104 L768,200 L0,200 Z' fill='url(%23g2)'/%3E%3Cpath d='M0,122 C150,48 285,66 420,118 C545,164 655,86 768,104' fill='none' stroke='url(%23goldLine)' stroke-width='1.8'/%3E%3Cpath d='M0,144 C185,172 345,94 525,98 C635,101 705,132 768,116 L768,200 L0,200 Z' fill='url(%23g3)'/%3E%3Cpath d='M0,144 C185,172 345,94 525,98 C635,101 705,132 768,116' fill='none' stroke='url(%23goldLine)' stroke-width='1.5' opacity='0.75'/%3E%3Cpath d='M0,128 C165,104 295,174 475,148 C610,129 695,124 768,142 L768,200 L0,200 Z' fill='url(%23g4)'/%3E%3Cpath d='M0,162 C170,136 335,178 518,150 C635,132 708,156 768,148 L768,200 L0,200 Z' fill='url(%23g5)'/%3E%3Cpath d='M0,170 C155,150 315,186 492,162 C628,144 708,170 768,160 L768,200 L0,200 Z' fill='url(%23g6)'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    background-size: 100% 100%;
+    pointer-events: none;
+  }
+}
+
+/* Desktop-only (>= 1024px) smooth horizontal warm-ivory-to-photograph fade for all Hero sections.
+ * Multi-stop eased opacity prevents hard edges or banding while keeping right-side imagery razor-sharp. */
+@media (min-width: 1024px) {
+  .hero-editorial-fade {
+    background: linear-gradient(
+      90deg,
+      rgba(243, 241, 235, 0.94) 0%,
+      rgba(243, 241, 235, 0.91) 15%,
+      rgba(243, 241, 235, 0.84) 26%,
+      rgba(243, 241, 235, 0.71) 36%,
+      rgba(243, 241, 235, 0.52) 45%,
+      rgba(243, 241, 235, 0.31) 54%,
+      rgba(243, 241, 235, 0.14) 63%,
+      rgba(243, 241, 235, 0.04) 71%,
+      rgba(243, 241, 235, 0) 78%
+    );
+  }
+
+  .hero-editorial-fade-dark {
+    background: linear-gradient(
+      90deg,
+      rgba(243, 241, 235, 0.96) 0%,
+      rgba(243, 241, 235, 0.94) 17%,
+      rgba(243, 241, 235, 0.88) 29%,
+      rgba(243, 241, 235, 0.75) 39%,
+      rgba(243, 241, 235, 0.55) 48%,
+      rgba(243, 241, 235, 0.32) 57%,
+      rgba(243, 241, 235, 0.13) 65%,
+      rgba(243, 241, 235, 0.03) 73%,
+      rgba(243, 241, 235, 0) 80%
+    );
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero-editorial-fade {
+    background: linear-gradient(
+      90deg,
+      rgba(243, 241, 235, 0.94) 0%,
+      rgba(243, 241, 235, 0.9) 13%,
+      rgba(243, 241, 235, 0.82) 23%,
+      rgba(243, 241, 235, 0.68) 32%,
+      rgba(243, 241, 235, 0.48) 41%,
+      rgba(243, 241, 235, 0.27) 50%,
+      rgba(243, 241, 235, 0.11) 58%,
+      rgba(243, 241, 235, 0.025) 66%,
+      rgba(243, 241, 235, 0) 73%
+    );
+  }
+
+  .hero-editorial-fade-dark {
+    background: linear-gradient(
+      90deg,
+      rgba(243, 241, 235, 0.96) 0%,
+      rgba(243, 241, 235, 0.93) 15%,
+      rgba(243, 241, 235, 0.86) 26%,
+      rgba(243, 241, 235, 0.72) 36%,
+      rgba(243, 241, 235, 0.5) 45%,
+      rgba(243, 241, 235, 0.28) 54%,
+      rgba(243, 241, 235, 0.11) 62%,
+      rgba(243, 241, 235, 0.02) 70%,
+      rgba(243, 241, 235, 0) 76%
+    );
+  }
+}
+
